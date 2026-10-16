@@ -1,0 +1,534 @@
+/* ==========================================================================
+   INQUIRY PAGE STYLES — COACH UTSAV
+   Dark, cinematic fitness theme, editorial 2-column layout, lime accents.
+   ========================================================================== */
+
+.inquiry-page {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+}
+
+.inquiry-hero-section {
+  position: relative;
+  padding: 8.5rem 0 6.5rem;
+  background: radial-gradient(circle at 20% 15%, rgba(199, 255, 61, 0.04) 0%, rgba(7, 7, 8, 0) 60%);
+}
+
+.inquiry-hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(199, 255, 61, 0.05), transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 2-Column Main Grid Layout */
+.inquiry-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 4.5rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   LEFT COLUMN: HERO COPY & INQUIRY FORM
+   -------------------------------------------------------------------------- */
+.inquiry-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.inquiry-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  background: rgba(199, 255, 61, 0.08);
+  border: 1px solid rgba(199, 255, 61, 0.25);
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+  align-self: flex-start;
+}
+
+.inquiry-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-lime);
+  box-shadow: 0 0 8px var(--accent-lime);
+}
+
+.inquiry-headline {
+  font-family: var(--font-headline);
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 1.35rem;
+}
+
+.inquiry-headline .accent-word,
+.inquiry-headline .italic-accent {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  text-shadow: 0 0 35px rgba(199, 255, 61, 0.35);
+}
+
+.inquiry-description {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  max-width: 620px;
+}
+
+/* Form Container Card */
+.inquiry-form-card {
+  background: rgba(16, 16, 20, 0.95);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.inquiry-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.inquiry-form-heading {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.inquiry-form-step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--accent-lime);
+  background: rgba(199, 255, 61, 0.08);
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+}
+
+/* Form Fields */
+.inquiry-fields-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.inquiry-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.inquiry-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.inquiry-label .req-star {
+  color: var(--accent-lime);
+  margin-left: 0.25rem;
+}
+
+.inquiry-input,
+.inquiry-select,
+.inquiry-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-card);
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.95rem 1.15rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+
+.inquiry-input:focus,
+.inquiry-select:focus,
+.inquiry-textarea:focus {
+  border-color: var(--accent-lime);
+  background: rgba(199, 255, 61, 0.03);
+  box-shadow: 0 0 15px rgba(199, 255, 61, 0.15);
+}
+
+.inquiry-input.has-error,
+.inquiry-select.has-error,
+.inquiry-textarea.has-error {
+  border-color: #ff5252;
+  background: rgba(255, 82, 82, 0.04);
+}
+
+.inquiry-error-msg {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #ff6b6b;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.inquiry-select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c7ff3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.75rem;
+}
+
+.inquiry-select option {
+  background-color: #121216;
+  color: #ffffff;
+  padding: 0.75rem;
+}
+
+.inquiry-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Submit Button */
+.btn-submit-inquiry {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: var(--accent-lime);
+  color: #050505;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1.25rem 2rem;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out-expo);
+  box-shadow: 0 4px 25px var(--accent-lime-glow);
+  margin-top: 0.75rem;
+}
+
+.btn-submit-inquiry:hover:not(:disabled) {
+  background-color: #d8ff68;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 35px rgba(199, 255, 61, 0.45);
+}
+
+.btn-submit-inquiry:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Direct WhatsApp Divider & Link */
+.inquiry-direct-whatsapp-box {
+  margin-top: 2rem;
+  padding-top: 1.85rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.inquiry-whatsapp-link {
+  color: var(--accent-lime);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.35rem;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.inquiry-whatsapp-link:hover {
+  color: #d8ff68;
+  text-shadow: 0 0 12px var(--accent-lime-glow);
+  text-decoration: underline;
+}
+
+/* Status Messages */
+.inquiry-status-banner {
+  padding: 1.25rem 1.5rem;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.inquiry-status-banner.is-success {
+  background: rgba(199, 255, 61, 0.08);
+  border: 1px solid rgba(199, 255, 61, 0.3);
+  color: #ffffff;
+}
+
+.inquiry-status-banner.is-error {
+  background: rgba(255, 82, 82, 0.08);
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  color: #ffffff;
+}
+
+.inquiry-status-banner.is-notice {
+  background: rgba(229, 185, 88, 0.08);
+  border: 1px solid rgba(229, 185, 88, 0.35);
+  color: #ffffff;
+}
+
+.inquiry-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-gold);
+  color: #0c0c0e;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.15rem;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.85rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.inquiry-fallback-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN: "WHAT HAPPENS NEXT" TIMELINE
+   -------------------------------------------------------------------------- */
+.inquiry-right-col {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 7rem;
+}
+
+.inquiry-timeline-card {
+  background: rgba(16, 16, 20, 0.92);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+.timeline-header {
+  margin-bottom: 2.75rem;
+}
+
+.timeline-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  margin-bottom: 0.75rem;
+}
+
+.timeline-heading {
+  font-family: var(--font-headline);
+  font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.timeline-heading .accent-word,
+.timeline-heading .italic-accent {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  text-shadow: 0 0 30px rgba(199, 255, 61, 0.35);
+}
+
+/* Timeline Vertical List */
+.timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.timeline-connector-line {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 21px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-lime) 0%, rgba(199, 255, 61, 0.25) 85%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.timeline-step-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.timeline-step-marker {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0f0f13;
+  border: 2px solid var(--accent-lime);
+  box-shadow: 0 0 15px var(--accent-lime-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-lime);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-step-item:hover .timeline-step-marker {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(199, 255, 61, 0.45);
+}
+
+.timeline-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+.timeline-step-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.timeline-step-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .inquiry-main-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .inquiry-right-col {
+    position: static;
+  }
+
+  .inquiry-timeline-card,
+  .inquiry-form-card {
+    padding: 2.75rem 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .inquiry-hero-section {
+    padding: 7.5rem 0 4.5rem;
+  }
+
+  .inquiry-main-grid {
+    gap: 3.5rem;
+  }
+
+  .inquiry-form-card,
+  .inquiry-timeline-card {
+    padding: 2.25rem 1.5rem;
+  }
+
+  .inquiry-form-heading {
+    font-size: 1.2rem;
+  }
+
+  .timeline-step-marker {
+    width: 38px;
+    height: 38px;
+    font-size: 0.8rem;
+  }
+
+  .timeline-connector-line {
+    left: 18px;
+  }
+
+  .timeline-step-title {
+    font-size: 1.15rem;
+  }
+}

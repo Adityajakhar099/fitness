@@ -1,0 +1,394 @@
+/* ==========================================================================
+   CLIENT STORIES & TRANSFORMATIONS PAGE STYLES
+   ========================================================================== */
+
+.client-stories-page {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Page Hero Section */
+.client-stories-hero {
+  position: relative;
+  padding: 10rem 0 4rem;
+  background: radial-gradient(circle at 50% 0%, rgba(229, 185, 88, 0.08) 0%, rgba(7, 7, 8, 0) 70%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.client-stories-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.client-stories-breadcrumb a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.client-stories-breadcrumb a:hover {
+  color: var(--accent-lime);
+}
+
+.client-stories-hero-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.client-stories-hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 680px;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   FEATURED STORY SHOWCASE: PRATEEK'S TRANSFORMATION
+   -------------------------------------------------------------------------- */
+.featured-story-section {
+  padding: 6rem 0;
+  position: relative;
+  background: linear-gradient(180deg, rgba(17, 17, 19, 0.6) 0%, rgba(7, 7, 8, 0.95) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.featured-story-card {
+  position: relative;
+  background: radial-gradient(ellipse at 85% 20%, rgba(229, 185, 88, 0.07) 0%, rgba(17, 17, 19, 0.9) 70%);
+  border: 1px solid rgba(229, 185, 88, 0.22);
+  border-radius: 6px;
+  padding: 4.5rem 4rem;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(229, 185, 88, 0.05);
+}
+
+/* Subtle architectural watermark */
+.featured-story-card::before {
+  content: 'COACHED BY UTSAV';
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: rgba(229, 185, 88, 0.35);
+  pointer-events: none;
+}
+
+.featured-story-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(229, 185, 88, 0.6) 0%, rgba(199, 255, 61, 0.4) 50%, transparent 100%);
+}
+
+.featured-story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.story-content-wrap {
+  max-width: 100%;
+}
+
+.story-section-tag {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--accent-gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  font-weight: 700;
+}
+
+.story-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 1.85rem;
+}
+
+.story-headline .gold-accent-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-gold);
+  display: inline-block;
+  text-shadow: 0 0 35px rgba(229, 185, 88, 0.35);
+}
+
+.story-description {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.01em;
+}
+
+.story-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2.5rem;
+}
+
+.story-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.story-pill-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.story-pill-value {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.story-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.story-wall-btn {
+  background-color: var(--accent-gold);
+  color: #070708;
+  box-shadow: 0 4px 20px rgba(229, 185, 88, 0.3);
+}
+
+.story-wall-btn:hover {
+  background-color: #f3cb69;
+  box-shadow: 0 8px 30px rgba(229, 185, 88, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   THE WALL SECTION
+   -------------------------------------------------------------------------- */
+.transformation-wall-section {
+  padding: 7rem 0 8rem;
+  position: relative;
+  background: var(--bg-primary);
+}
+
+.wall-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 4rem;
+}
+
+.wall-header .section-title {
+  margin-bottom: 1rem;
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.wall-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s var(--ease-out-expo);
+  position: relative;
+}
+
+.wall-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 185, 88, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.wall-card-category {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.wall-card-title {
+  font-family: var(--font-headline);
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.wall-card-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.wall-card-metrics {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wall-metric-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.wall-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+
+.wall-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-lime);
+  box-shadow: 0 0 8px var(--accent-lime);
+}
+
+/* Ethical transparency banner */
+.transparency-callout {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+}
+
+.transparency-callout svg {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.transparency-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Consultation conversion banner */
+.wall-consultation-banner {
+  background: radial-gradient(circle at 50% 50%, rgba(229, 185, 88, 0.1) 0%, rgba(17, 17, 19, 0.95) 70%);
+  border: 1px solid rgba(229, 185, 88, 0.25);
+  border-radius: 6px;
+  padding: 4rem 3rem;
+  text-align: center;
+}
+
+.wall-consultation-banner h3 {
+  font-family: var(--font-headline);
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.wall-consultation-banner p {
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .wall-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .featured-story-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .featured-story-card {
+    padding: 3.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .client-stories-hero {
+    padding: 8rem 0 3rem;
+  }
+
+  .featured-story-card {
+    padding: 2.75rem 1.5rem;
+  }
+
+  .story-meta-pills {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .transparency-callout {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+
+  .wall-consultation-banner {
+    padding: 3rem 1.5rem;
+  }
+}
