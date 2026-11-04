@@ -2,10 +2,22 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import serverApp from './server/server.js';
 
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'api-server-middleware',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url && req.url.startsWith('/api')) {
+            return serverApp(req, res, next);
+          }
+          next();
+        });
+      },
+    },
     {
       name: 'video-range-server',
       configureServer(server) {

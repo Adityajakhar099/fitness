@@ -26,22 +26,21 @@ export function CallToAction({ onOpenConsultation }) {
       const ctaScale = reduceMotion ? 1 : 0.97;
       const triggerStart = isMobile ? 'top 90%' : 'top 85%';
 
-      // CTA elements pop-up animation
-      gsap.fromTo(
+      // CTA elements smooth entrance animation (never hides once visible)
+      gsap.from(
         '.cta-box > *',
-        { opacity: 0, y: ctaY, scale: ctaScale },
         {
-          opacity: 1,
-          y: 0,
-          scale: 1,
+          opacity: 0,
+          y: ctaY,
+          scale: ctaScale,
           duration: 0.85,
-          stagger: reduceMotion ? 0 : (isDesktop ? 0.12 : 0.07),
+          stagger: reduceMotion ? 0 : (isDesktop ? 0.1 : 0.05),
           ease: 'power3.out',
           scrollTrigger: {
             trigger: '.cta-box',
             start: triggerStart,
-            toggleActions: 'play reverse play reverse',
-            invalidateOnRefresh: true,
+            toggleActions: 'play none none none',
+            once: true,
           },
         }
       );

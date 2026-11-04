@@ -16,7 +16,7 @@
 .client-stories-hero {
   position: relative;
   padding: 10rem 0 4rem;
-  background: radial-gradient(circle at 50% 0%, rgba(229, 185, 88, 0.08) 0%, rgba(7, 7, 8, 0) 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(230, 57, 70, 0.08) 0%, rgba(16, 19, 21, 0) 70%);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -64,18 +64,18 @@
 .featured-story-section {
   padding: 6rem 0;
   position: relative;
-  background: linear-gradient(180deg, rgba(17, 17, 19, 0.6) 0%, rgba(7, 7, 8, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(22, 26, 30, 0.6) 0%, rgba(16, 19, 21, 0.95) 100%);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .featured-story-card {
   position: relative;
-  background: radial-gradient(ellipse at 85% 20%, rgba(229, 185, 88, 0.07) 0%, rgba(17, 17, 19, 0.9) 70%);
-  border: 1px solid rgba(229, 185, 88, 0.22);
+  background: radial-gradient(ellipse at 85% 20%, rgba(230, 57, 70, 0.07) 0%, rgba(22, 26, 30, 0.9) 70%);
+  border: 1px solid rgba(230, 57, 70, 0.25);
   border-radius: 6px;
   padding: 4.5rem 4rem;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(229, 185, 88, 0.05);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(230, 57, 70, 0.06);
 }
 
 /* Subtle architectural watermark */
@@ -87,7 +87,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.25em;
-  color: rgba(229, 185, 88, 0.35);
+  color: rgba(230, 57, 70, 0.45);
   pointer-events: none;
 }
 
@@ -98,7 +98,7 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, rgba(229, 185, 88, 0.6) 0%, rgba(199, 255, 61, 0.4) 50%, transparent 100%);
+  background: linear-gradient(90deg, rgba(43, 182, 115, 0.7) 0%, rgba(230, 57, 70, 0.5) 50%, transparent 100%);
 }
 
 .featured-story-layout {
@@ -137,7 +137,7 @@
   font-weight: 600;
   color: var(--accent-gold);
   display: inline-block;
-  text-shadow: 0 0 35px rgba(229, 185, 88, 0.35);
+  text-shadow: 0 0 35px rgba(230, 57, 70, 0.35);
 }
 
 .story-description {
@@ -190,13 +190,13 @@
 
 .story-wall-btn {
   background-color: var(--accent-gold);
-  color: #070708;
-  box-shadow: 0 4px 20px rgba(229, 185, 88, 0.3);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(230, 57, 70, 0.35);
 }
 
 .story-wall-btn:hover {
-  background-color: #f3cb69;
-  box-shadow: 0 8px 30px rgba(229, 185, 88, 0.45);
+  background-color: #ff4d5e;
+  box-shadow: 0 8px 30px rgba(230, 57, 70, 0.5);
 }
 
 /* --------------------------------------------------------------------------
@@ -238,7 +238,7 @@
 
 .wall-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(229, 185, 88, 0.3);
+  border-color: rgba(230, 57, 70, 0.35);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -327,8 +327,8 @@
 
 /* Consultation conversion banner */
 .wall-consultation-banner {
-  background: radial-gradient(circle at 50% 50%, rgba(229, 185, 88, 0.1) 0%, rgba(17, 17, 19, 0.95) 70%);
-  border: 1px solid rgba(229, 185, 88, 0.25);
+  background: radial-gradient(circle at 50% 50%, rgba(230, 57, 70, 0.1) 0%, rgba(22, 26, 30, 0.95) 70%);
+  border: 1px solid rgba(230, 57, 70, 0.28);
   border-radius: 6px;
   padding: 4rem 3rem;
   text-align: center;
@@ -390,5 +390,144 @@
 
   .wall-consultation-banner {
     padding: 3rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-story-card {
+    padding: 2rem 1.15rem;
+  }
+
+  .story-headline {
+    font-size: clamp(2rem, 7.5vw, 2.75rem);
+  }
+
+  .story-description {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .wall-consultation-banner {
+    padding: 2.25rem 1.15rem;
+  }
+}
+
+/* Small Mobile Screen Responsiveness (<= 360px down to 320px) */
+@media (max-width: 360px) {
+  .client-stories-hero {
+    padding: 6rem 0 2.25rem !important;
+  }
+
+  .client-stories-breadcrumb {
+    font-size: 0.64rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .client-stories-hero-title {
+    font-size: clamp(1.5rem, 7vw, 2rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  .client-stories-hero-subtitle {
+    font-size: 0.86rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .featured-story-section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .featured-story-card {
+    padding: 1.35rem 0.75rem !important;
+  }
+
+  .featured-story-card::before {
+    display: none !important;
+  }
+
+  .story-section-tag {
+    font-size: 0.68rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .story-headline {
+    font-size: clamp(1.4rem, 6.8vw, 1.85rem) !important;
+    margin-bottom: 1.15rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .story-description {
+    font-size: 0.86rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .story-meta-pills {
+    gap: 0.65rem !important;
+    padding: 0.95rem 0 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .story-pill-value {
+    font-size: 0.88rem !important;
+  }
+
+  .story-actions {
+    gap: 0.65rem !important;
+  }
+
+  .story-actions .btn-primary,
+  .story-actions .btn-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 0.8rem !important;
+    padding: 0.85rem 1rem !important;
+  }
+
+  .transformation-wall-section {
+    padding: 4rem 0 !important;
+  }
+
+  .wall-header {
+    margin: 0 auto 2.5rem !important;
+  }
+
+  .wall-header .section-title {
+    font-size: clamp(1.45rem, 6.8vw, 1.95rem) !important;
+  }
+
+  .wall-header .section-subtitle {
+    font-size: 0.86rem !important;
+  }
+
+  .wall-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+    margin-bottom: 2.5rem !important;
+  }
+
+  .wall-card {
+    padding: 1.25rem 0.75rem !important;
+  }
+
+  .transparency-callout {
+    padding: 1.15rem 0.75rem !important;
+  }
+
+  .transparency-callout p {
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .wall-consultation-banner {
+    padding: 1.75rem 0.75rem !important;
+  }
+
+  .wall-consultation-title {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem) !important;
+  }
+
+  .wall-consultation-desc {
+    font-size: 0.85rem !important;
   }
 }

@@ -33,13 +33,19 @@ export function Footer({ onOpenConsultation }) {
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+    } else if (path === '/admin/login') {
+      if (location.pathname !== '/admin/login') {
+        navigate('/admin/login');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
   return (
     <footer className="site-footer" aria-label="Website Footer">
       <div className="container">
-        <div className="footer-top" style={{ gridTemplateColumns: '2fr 1fr 1.5fr' }}>
+        <div className="footer-top">
           {/* Brand Block */}
           <div>
             <a
@@ -100,6 +106,17 @@ export function Footer({ onOpenConsultation }) {
                   id="footer-nav-inquire"
                 >
                   Inquire
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/admin/login"
+                  className="footer-link"
+                  onClick={(e) => handleNavClick(e, '/admin/login')}
+                  id="footer-nav-admin"
+                  style={{ opacity: 0.7 }}
+                >
+                  Admin Portal
                 </a>
               </li>
             </ul>

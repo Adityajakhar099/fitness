@@ -1,0 +1,907 @@
+/* ==========================================================================
+   JOURNEY OF THE COACH — ALIGNED WITH KINETIX SIGNATURE TEXT THEME
+   Preserves website fonts: Playfair Display, gold-accent-italic, and mono tags
+   ========================================================================== */
+
+:root {
+  --marquee-row-h: clamp(52px, 6.2vw, 72px);
+  --marquee-font-size: clamp(1.2rem, 2.6vw, 2.1rem);
+}
+
+.journey-master-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  z-index: 20;
+}
+
+/* Atmospheric Glow Elements */
+.journey-ambient-glow {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(43, 182, 115, 0.1) 0%, rgba(16, 19, 21, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.journey-ambient-glow-secondary {
+  position: absolute;
+  top: 45%;
+  left: -8%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.08) 0%, rgba(16, 19, 21, 0) 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   PART 1: EDITORIAL INTRODUCTION (Matches Website Signature Text Theme)
+   -------------------------------------------------------------------------- */
+.journey-intro-container {
+  position: relative;
+  z-index: 5;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6.5rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.journey-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.story-gold-tag {
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.story-client-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  background: rgba(43, 182, 115, 0.08);
+  border: 1px solid rgba(43, 182, 115, 0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+}
+
+/* Signature Headline matching Screenshot 2 (REAL RESULTS THROUGH PERSONALIZED NUTRITION) */
+.journey-main-headline {
+  font-family: var(--font-headline);
+  font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.journey-intro-subtitle {
+  max-width: 740px;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.journey-intro-subtitle strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   PART 2: 3D CARD CAROUSEL (PINNED VIEWPORT)
+   -------------------------------------------------------------------------- */
+.journey-carousel-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  max-height: 940px;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 1.5rem 0 2rem;
+  z-index: 10;
+}
+
+/* Top HUD bar */
+.carousel-hud-top {
+  position: relative;
+  z-index: 25;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.carousel-hud-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-stage-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  background: rgba(230, 57, 70, 0.08);
+  border: 1px solid rgba(230, 57, 70, 0.25);
+  padding: 0.35rem 0.85rem;
+  border-radius: 2px;
+}
+
+.carousel-progress-counter {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.carousel-progress-counter .current-num {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.carousel-progress-counter .total-num {
+  color: var(--text-muted);
+}
+
+/* Milestone Progress Dots */
+.carousel-dots-tracker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.carousel-dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border: none;
+  padding: 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  width: 36px;
+  background: var(--accent-lime);
+  box-shadow: 0 0 12px var(--accent-lime-glow);
+}
+
+/* 3D Carousel Stage */
+.carousel-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 58vh, 560px);
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+  cursor: grab;
+  user-select: none;
+}
+
+.carousel-3d-stage:active {
+  cursor: grabbing;
+}
+
+/* Individual 3D Journey Card */
+.journey-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(340px, 80vw);
+  height: min(490px, 62vh);
+  margin-top: calc(-1 * min(490px, 62vh) / 2);
+  margin-left: calc(-1 * min(340px, 80vw) / 2);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101315;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 1px 1px rgba(255, 255, 255, 0.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: flat;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.journey-card:hover {
+  border-color: rgba(43, 182, 115, 0.45);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 0 0 25px rgba(43, 182, 115, 0.25);
+}
+
+/* Card Visual Background */
+.journey-card-img-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.journey-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.82) contrast(1.1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journey-card:hover .journey-card-img {
+  transform: scale(1.04);
+}
+
+/* Scrim Gradient for Readability */
+.journey-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 8, 0.65) 0%,
+    rgba(7, 7, 8, 0.18) 32%,
+    rgba(7, 7, 8, 0.78) 65%,
+    rgba(7, 7, 8, 0.98) 100%
+  );
+  pointer-events: none;
+}
+
+/* Card Content Layer */
+.journey-card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Card Header */
+.card-header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-num-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  background: rgba(43, 182, 115, 0.08);
+  border: 1px solid rgba(43, 182, 115, 0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+}
+
+.card-phase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+/* Card Body */
+.card-body-text {
+  margin-top: auto;
+}
+
+.card-title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.card-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--accent-gold);
+  margin-bottom: 0.55rem;
+  text-shadow: 0 0 20px rgba(230, 57, 70, 0.35);
+}
+
+.card-story {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bottom Controls */
+.carousel-controls-bar {
+  position: relative;
+  z-index: 25;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.carousel-drag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carousel-drag-hint svg {
+  color: var(--accent-lime);
+}
+
+.carousel-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.journey-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.3rem;
+  background: rgba(18, 18, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out-expo);
+  backdrop-filter: blur(8px);
+}
+
+.journey-nav-btn:hover:not(:disabled) {
+  background: var(--accent-lime);
+  color: #050505;
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 20px var(--accent-lime-glow);
+  transform: translateY(-2px);
+}
+
+.journey-nav-btn:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+.journey-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.journey-nav-btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.journey-nav-btn:hover:not(:disabled) svg.arrow-left {
+  transform: translateX(-3px);
+}
+
+.journey-nav-btn:hover:not(:disabled) svg.arrow-right {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   PART 3: THREE-PANEL 3D FOLDING TEXT EFFECT (LOCATED BELOW CARDS)
+   -------------------------------------------------------------------------- */
+.journey-folding-section {
+  position: relative;
+  z-index: 15;
+  width: 100%;
+  padding: 5.5rem 0 6.5rem;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, #0d0d11 50%, var(--bg-primary) 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: clip;
+}
+
+.folding-section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.folding-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Signature Headline for Philosophy matching Screenshot 2 */
+.folding-main-headline {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Master 3D Perspective Stage */
+.folding-3d-wrapper {
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  width: 100%;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+  overflow: visible;
+}
+
+/* Individual Fold Panels */
+.fold-panel {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Top Fold: Exactly 1 row height, tilts back away */
+.fold-top {
+  height: var(--marquee-row-h);
+  transform-origin: center bottom;
+  transform: rotateX(-30deg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Center Fold: Exactly 2 rows height, flat and readable */
+.fold-center {
+  height: calc(var(--marquee-row-h) * 2);
+  transform-origin: center center;
+  transform: rotateX(0deg);
+  z-index: 5;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Bottom Fold: Exactly 1 row height, tilts down away */
+.fold-bottom {
+  height: var(--marquee-row-h);
+  transform-origin: center top;
+  transform: rotateX(30deg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Realistic 3D Shading on creases */
+.fold-shadow-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.fold-top .fold-shadow-overlay {
+  background: linear-gradient(180deg, rgba(5, 5, 6, 0.85) 0%, rgba(5, 5, 6, 0.15) 100%);
+}
+
+.fold-bottom .fold-shadow-overlay {
+  background: linear-gradient(180deg, rgba(5, 5, 6, 0.15) 0%, rgba(5, 5, 6, 0.85) 100%);
+}
+
+/* Content Container inside each panel */
+.fold-content-sheet {
+  width: 100%;
+  height: calc(var(--marquee-row-h) * 4);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Offsets for seamless slicing */
+.fold-top .fold-content-sheet {
+  transform: translateY(0);
+}
+
+.fold-center .fold-content-sheet {
+  transform: translateY(calc(-1 * var(--marquee-row-h)));
+}
+
+.fold-bottom .fold-content-sheet {
+  transform: translateY(calc(-3 * var(--marquee-row-h)));
+}
+
+/* Marquee Row */
+.folding-marquee-row {
+  width: 100%;
+  height: var(--marquee-row-h);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.folding-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  font-family: var(--font-headline);
+  font-size: var(--marquee-font-size);
+  font-weight: 800;
+  line-height: var(--marquee-row-h);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.marquee-unit .highlight-word {
+  color: var(--accent-lime);
+  text-shadow: 0 0 18px var(--accent-lime-glow);
+}
+
+.marquee-separator {
+  color: var(--accent-gold);
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .journey-intro-container {
+    padding: 5rem 2rem 2rem;
+  }
+  .journey-main-headline {
+    font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  }
+  .journey-intro-subtitle {
+    font-size: 1rem;
+    max-width: 600px;
+  }
+  .journey-card {
+    width: min(320px, 75vw);
+    height: min(460px, 58vh);
+    margin-top: calc(-1 * min(460px, 58vh) / 2);
+    margin-left: calc(-1 * min(320px, 75vw) / 2);
+  }
+  .carousel-hud-top,
+  .carousel-controls-bar {
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .journey-intro-container {
+    padding: 3.5rem 1rem 1.5rem;
+  }
+  .journey-main-headline {
+    font-size: clamp(1.85rem, 6.8vw, 2.5rem);
+    gap: 0.15rem;
+  }
+  .journey-intro-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .journey-carousel-section {
+    padding: 1rem 0 1.25rem;
+    height: min(85vh, 600px);
+    height: min(85dvh, 600px);
+    min-height: 480px;
+    max-height: 600px;
+  }
+  .carousel-hud-top {
+    padding: 0 1rem;
+  }
+  .carousel-stage-tag {
+    font-size: 0.68rem;
+  }
+  .carousel-progress-counter {
+    font-size: 0.72rem;
+  }
+  .carousel-dots-tracker {
+    display: none;
+  }
+  .carousel-3d-stage {
+    height: clamp(380px, 54vh, 480px);
+  }
+  .journey-card {
+    width: min(280px, 84vw);
+    height: min(420px, 56vh);
+    margin-top: calc(-1 * min(420px, 56vh) / 2);
+    margin-left: calc(-1 * min(280px, 84vw) / 2);
+    border-radius: 8px;
+  }
+  .journey-card-content {
+    padding: 1.15rem 1rem;
+  }
+  .card-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+  }
+  .card-quote {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    margin-bottom: 0.35rem;
+  }
+  .card-story {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
+  .carousel-controls-bar {
+    padding: 0 1rem;
+    justify-content: center;
+  }
+  .carousel-drag-hint {
+    display: none;
+  }
+  .journey-nav-btn {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.75rem;
+  }
+  :root {
+    --marquee-row-h: clamp(44px, 10vw, 56px);
+    --marquee-font-size: clamp(1rem, 3.4vw, 1.4rem);
+  }
+  .folding-3d-wrapper {
+    perspective: 800px;
+  }
+  .folding-marquee-track {
+    gap: 1.25rem;
+  }
+  .marquee-unit {
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-intro-container {
+    padding: 3rem 1rem 1.25rem;
+  }
+  .journey-main-headline {
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+  }
+  .journey-intro-subtitle {
+    font-size: 0.9rem;
+  }
+  .journey-card {
+    width: min(260px, 82vw);
+    height: min(390px, 54vh);
+    margin-top: calc(-1 * min(390px, 54vh) / 2);
+    margin-left: calc(-1 * min(260px, 82vw) / 2);
+  }
+  :root {
+    --marquee-row-h: clamp(38px, 9.5vw, 46px);
+    --marquee-font-size: clamp(0.85rem, 3.8vw, 1.15rem);
+  }
+}
+
+/* Small Mobile Screen Responsiveness (<= 360px down to 320px) */
+@media (max-width: 360px) {
+  .journey-intro-container {
+    padding: 2.5rem 0.75rem 1rem !important;
+  }
+  .journey-badge-row {
+    gap: 0.5rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+  .story-gold-tag {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.15em !important;
+  }
+  .story-client-pill {
+    font-size: 0.62rem !important;
+    padding: 0.2rem 0.5rem !important;
+  }
+  .journey-main-headline {
+    font-size: clamp(1.4rem, 6.8vw, 1.85rem) !important;
+    margin-bottom: 1rem !important;
+  }
+  .journey-intro-subtitle {
+    font-size: 0.85rem !important;
+    line-height: 1.55 !important;
+  }
+  .journey-carousel-section {
+    padding: 0.75rem 0 1rem !important;
+    min-height: 460px !important;
+    max-height: 560px !important;
+  }
+  .carousel-hud-top {
+    padding: 0 0.65rem !important;
+  }
+  .carousel-hud-left {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  .carousel-stage-tag {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.08em !important;
+    padding: 0.2rem 0.45rem !important;
+  }
+  .carousel-progress-counter {
+    font-size: 0.68rem !important;
+  }
+  .carousel-progress-counter .current-num {
+    font-size: 0.95rem !important;
+  }
+  .carousel-3d-stage {
+    height: clamp(340px, 50vh, 420px) !important;
+  }
+  .journey-card {
+    width: min(245px, calc(100vw - 28px)) !important;
+    height: min(370px, 50vh) !important;
+    margin-top: calc(-1 * min(370px, 50vh) / 2) !important;
+    margin-left: calc(-1 * min(245px, calc(100vw - 28px)) / 2) !important;
+    border-radius: 8px !important;
+  }
+  .journey-card-content {
+    padding: 0.95rem 0.8rem !important;
+  }
+  .card-num-badge {
+    font-size: 0.65rem !important;
+    padding: 0.2rem 0.45rem !important;
+  }
+  .card-phase-tag {
+    font-size: 0.65rem !important;
+  }
+  .card-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .card-quote {
+    font-size: 0.74rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .card-story {
+    font-size: 0.7rem !important;
+    line-height: 1.4 !important;
+    -webkit-line-clamp: 2 !important;
+  }
+  .carousel-controls-bar {
+    padding: 0 0.65rem !important;
+    justify-content: center !important;
+  }
+  .carousel-nav-buttons {
+    gap: 0.5rem !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .journey-nav-btn {
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.7rem !important;
+    gap: 0.35rem !important;
+  }
+  :root {
+    --marquee-row-h: clamp(34px, 8.5vw, 40px) !important;
+    --marquee-font-size: clamp(0.78rem, 3.4vw, 0.95rem) !important;
+  }
+  .folding-intro-heading {
+    font-size: clamp(1.3rem, 6.2vw, 1.7rem) !important;
+  }
+  .folding-marquee-track {
+    gap: 1rem !important;
+  }
+  .marquee-unit {
+    gap: 0.5rem !important;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .fold-top,
+  .fold-bottom {
+    transform: none !important;
+  }
+  .folding-marquee-track {
+    transform: none !important;
+  }
+  .journey-carousel-section {
+    height: auto !important;
+    max-height: none !important;
+    padding: 3rem 1rem;
+  }
+  .carousel-3d-stage {
+    perspective: none !important;
+    display: flex;
+    flex-wrap: wrap;
+    height: auto !important;
+    gap: 1.5rem;
+  }
+  .journey-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .carousel-controls-bar {
+    display: none;
+  }
+}

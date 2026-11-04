@@ -19,32 +19,66 @@ export function CoachBio() {
     {
       id: '01',
       title: 'STAGE',
-      content: 'Sheru Classic 2025. Jr. Mr. India 23-24. Mr. Rajasthan 23-24. Musclemania Asia 22.',
+      content: (
+        <>
+          <span className="coach-highlight-accent">Sheru Classic 2025.</span>{' '}
+          <span className="coach-highlight-bold">Jr. Mr. India 23-24.</span>{' '}
+          <span className="coach-highlight-bold">Mr. Rajasthan 23-24.</span>{' '}
+          <span className="coach-highlight-accent">Musclemania Asia 22.</span>
+        </>
+      ),
     },
     {
       id: '02',
       title: 'STRENGTH',
-      content: 'State and District Powerlifting Gold. Classic Physique National Champion 2021.',
+      content: (
+        <>
+          <span className="coach-highlight-bold">State and District Powerlifting</span>{' '}
+          <span className="coach-highlight-accent">Gold.</span>{' '}
+          <span className="coach-highlight-bold">Classic Physique</span>{' '}
+          <span className="coach-highlight-accent">National Champion 2021.</span>
+        </>
+      ),
     },
     {
       id: '03',
       title: 'METHOD',
-      content: 'Decade of training. Hundreds of plans written. Real bodies, real changes, real numbers.',
+      content: (
+        <>
+          <span className="coach-highlight-bold">Decade of training.</span> Hundreds of plans written.{' '}
+          <span className="coach-highlight-accent">Real bodies, real changes, real numbers.</span>
+        </>
+      ),
     },
     {
       id: '04',
       title: 'CARE',
-      content: 'One coach. One conversation. No bots, no farmed answers, no recycled programs.',
+      content: (
+        <>
+          <span className="coach-highlight-accent">One coach. One conversation.</span>{' '}
+          <span className="coach-highlight-bold">No bots, no farmed answers, no recycled programs.</span>
+        </>
+      ),
     },
     {
       id: '05',
       title: 'PHILOSOPHY',
-      content: 'Build strength with consistency. Train with purpose. Measure progress beyond the mirror.',
+      content: (
+        <>
+          <span className="coach-highlight-bold">Build strength with consistency.</span> Train with purpose.{' '}
+          <span className="coach-highlight-accent">Measure progress beyond the mirror.</span>
+        </>
+      ),
     },
     {
       id: '06',
       title: 'COMMITMENT',
-      content: 'A clear plan, honest guidance, and steady adjustments built around the person doing the work.',
+      content: (
+        <>
+          <span className="coach-highlight-accent">A clear plan, honest guidance</span>,{' '}
+          <span className="coach-highlight-bold">and steady adjustments built around the person doing the work.</span>
+        </>
+      ),
     },
   ];
 
@@ -74,7 +108,7 @@ export function CoachBio() {
     if (reflectionRef.current) {
       const glareX = (x / rect.width) * 100;
       const glareY = (y / rect.height) * 100;
-      reflectionRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(199, 255, 61, 0.18) 0%, transparent 60%)`;
+      reflectionRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 51, 68, 0.18) 0%, transparent 60%)`;
       reflectionRef.current.style.opacity = '1';
     }
   };
@@ -275,11 +309,11 @@ export function CoachBio() {
         textTl.fromTo(
           '.coach-highlight',
           {
-            textShadow: '0 0 0px rgba(199, 255, 61, 0)',
+            textShadow: '0 0 0px rgba(255, 51, 68, 0)',
             scale: 0.97,
           },
           {
-            textShadow: '0 0 30px rgba(199, 255, 61, 0.65), 0 0 60px rgba(199, 255, 61, 0.25)',
+            textShadow: '0 0 30px rgba(255, 51, 68, 0.65), 0 0 60px rgba(255, 51, 68, 0.25)',
             scale: 1,
             duration: 0.8,
             ease: 'power2.out',

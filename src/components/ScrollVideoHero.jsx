@@ -601,12 +601,7 @@ export function ScrollVideoHero({ activeVideoMode = '1080p' }) {
 
             <span
               ref={trackerTimeRef}
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.7rem',
-                color: 'var(--text-muted)',
-                marginLeft: '0.5rem',
-              }}
+              className="tracker-time"
             >
               0.0s / {(videoDuration || 8.4).toFixed(1)}s
             </span>

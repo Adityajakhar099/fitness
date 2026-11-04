@@ -17,7 +17,7 @@
 .programs-hero {
   position: relative;
   padding: 10.5rem 0 5.5rem;
-  background: radial-gradient(circle at 50% 0%, rgba(199, 255, 61, 0.05) 0%, rgba(7, 7, 8, 0) 65%);
+  background: radial-gradient(circle at 50% 0%, rgba(43, 182, 115, 0.06) 0%, rgba(16, 19, 21, 0) 65%);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
 }
@@ -30,7 +30,7 @@
   transform: translateX(-50%);
   width: 900px;
   height: 420px;
-  background: radial-gradient(ellipse at top, rgba(199, 255, 61, 0.06), transparent 70%);
+  background: radial-gradient(ellipse at top, rgba(43, 182, 115, 0.08), transparent 70%);
   filter: blur(80px);
   pointer-events: none;
   z-index: 0;
@@ -54,8 +54,8 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent-lime);
-  background: rgba(199, 255, 61, 0.08);
-  border: 1px solid rgba(199, 255, 61, 0.25);
+  background: rgba(43, 182, 115, 0.08);
+  border: 1px solid rgba(43, 182, 115, 0.25);
   padding: 0.45rem 1.15rem;
   border-radius: 999px;
   margin-bottom: 1.75rem;
@@ -82,7 +82,7 @@
 
 .programs-hero-title .accent-word {
   color: var(--accent-lime);
-  text-shadow: 0 0 35px rgba(199, 255, 61, 0.35);
+  text-shadow: 0 0 35px rgba(43, 182, 115, 0.35);
 }
 
 .programs-hero-desc {
@@ -130,6 +130,10 @@
   -webkit-perspective: 1600px;
 }
 
+.pricing-grid.has-many-cards {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
 /* 3D Rotating Card Wrappers & Faces */
 .pricing-card-3d-wrap {
   position: relative;
@@ -175,15 +179,15 @@
 
 /* The Framework — Most Popular / Primary Recommended Card */
 .pricing-card.is-popular {
-  border-color: rgba(199, 255, 61, 0.5);
-  background: linear-gradient(180deg, rgba(25, 25, 29, 0.95) 0%, rgba(17, 17, 20, 0.95) 100%);
-  box-shadow: 0 0 35px rgba(199, 255, 61, 0.12), 0 20px 45px rgba(0, 0, 0, 0.65);
+  border-color: rgba(43, 182, 115, 0.5);
+  background: linear-gradient(180deg, rgba(26, 32, 36, 0.95) 0%, rgba(18, 22, 25, 0.95) 100%);
+  box-shadow: 0 0 35px rgba(43, 182, 115, 0.12), 0 20px 45px rgba(0, 0, 0, 0.65);
 }
 
 .pricing-card-3d-wrap.is-popular:hover .pricing-card {
   transform: translateY(-10px);
   border-color: var(--accent-lime);
-  box-shadow: 0 0 45px rgba(199, 255, 61, 0.22), 0 25px 55px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 45px rgba(43, 182, 115, 0.22), 0 25px 55px rgba(0, 0, 0, 0.75);
 }
 
 /* Minimalist Dark Back Face */
@@ -195,7 +199,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transform: rotateY(180deg);
-  background: rgba(13, 13, 16, 0.98);
+  background: rgba(16, 19, 21, 0.98);
   border: 1px solid var(--border-card);
   border-radius: 4px;
   display: flex;
@@ -210,13 +214,13 @@
 }
 
 .pricing-card-3d-wrap.is-popular .pricing-card-back {
-  background: linear-gradient(180deg, rgba(25, 25, 30, 0.98) 0%, rgba(13, 13, 16, 0.98) 100%);
-  border-color: rgba(199, 255, 61, 0.45);
-  box-shadow: 0 0 35px rgba(199, 255, 61, 0.14), 0 20px 45px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(180deg, rgba(26, 32, 36, 0.98) 0%, rgba(18, 22, 25, 0.98) 100%);
+  border-color: rgba(43, 182, 115, 0.45);
+  box-shadow: 0 0 35px rgba(43, 182, 115, 0.14), 0 20px 45px rgba(0, 0, 0, 0.75);
 }
 
 .pricing-card-3d-wrap.is-blueprint .pricing-card-back {
-  border-color: rgba(229, 185, 88, 0.35);
+  border-color: rgba(230, 57, 70, 0.35);
 }
 
 .card-back-pattern {
@@ -234,7 +238,7 @@
   position: absolute;
   width: 16px;
   height: 16px;
-  border-color: rgba(199, 255, 61, 0.4);
+  border-color: rgba(255, 51, 68, 0.4);
 }
 
 .card-back-corner-tl {
@@ -264,14 +268,14 @@
 .card-back-icon-box {
   width: 52px;
   height: 52px;
-  background: rgba(199, 255, 61, 0.12);
-  border: 1px solid rgba(199, 255, 61, 0.35);
+  background: rgba(255, 51, 68, 0.12);
+  border: 1px solid rgba(255, 51, 68, 0.35);
   color: var(--accent-lime);
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  box-shadow: 0 0 25px rgba(199, 255, 61, 0.2);
+  box-shadow: 0 0 25px rgba(255, 51, 68, 0.2);
 }
 
 .card-back-brand-text {
@@ -332,8 +336,8 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--accent-gold);
-  background: rgba(229, 185, 88, 0.1);
-  border: 1px solid rgba(229, 185, 88, 0.3);
+  background: rgba(230, 57, 70, 0.12);
+  border: 1px solid rgba(230, 57, 70, 0.35);
   padding: 0.32rem 0.85rem;
   border-radius: 2px;
   text-transform: uppercase;
@@ -476,14 +480,14 @@
 
 .pricing-card.is-popular .card-cta-btn {
   background-color: var(--accent-lime);
-  color: #050505;
+  color: #ffffff;
   box-shadow: 0 4px 20px var(--accent-lime-glow);
 }
 
 .pricing-card.is-popular .card-cta-btn:hover {
-  background-color: #d8ff68;
+  background-color: #ff4d5e;
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(199, 255, 61, 0.45);
+  box-shadow: 0 8px 30px rgba(255, 51, 68, 0.45);
 }
 
 .pricing-card:not(.is-popular) .card-cta-btn {
@@ -519,7 +523,7 @@
   transform: translateY(-50%);
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(199, 255, 61, 0.05) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(255, 51, 68, 0.05) 0%, transparent 65%);
   pointer-events: none;
 }
 
@@ -545,14 +549,14 @@
 
 .guarantee-promise-card {
   background: rgba(9, 9, 12, 0.85);
-  border: 1px solid rgba(199, 255, 61, 0.22);
+  border: 1px solid rgba(255, 51, 68, 0.22);
   border-radius: 6px;
   padding: 2.75rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 45px rgba(199, 255, 61, 0.06);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 45px rgba(255, 51, 68, 0.06);
   position: relative;
   overflow: hidden;
 }
@@ -578,8 +582,8 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent-lime);
-  background: rgba(199, 255, 61, 0.1);
-  border: 1px solid rgba(199, 255, 61, 0.28);
+  background: rgba(255, 51, 68, 0.1);
+  border: 1px solid rgba(255, 51, 68, 0.28);
   padding: 0.4rem 0.95rem;
   border-radius: 2px;
   display: inline-block;
@@ -598,7 +602,7 @@
   font-weight: 900;
   line-height: 0.88;
   color: var(--accent-lime);
-  text-shadow: 0 0 40px rgba(199, 255, 61, 0.35);
+  text-shadow: 0 0 40px rgba(255, 51, 68, 0.35);
   letter-spacing: -0.05em;
 }
 
@@ -655,7 +659,7 @@
   font-weight: 600;
   color: var(--accent-lime);
   display: inline-block;
-  text-shadow: 0 0 35px rgba(199, 255, 61, 0.32);
+  text-shadow: 0 0 35px rgba(255, 51, 68, 0.32);
 }
 
 .guarantee-desc {
@@ -709,8 +713,8 @@
 }
 
 .guarantee-check-item:hover {
-  background: rgba(199, 255, 61, 0.04);
-  border-color: rgba(199, 255, 61, 0.25);
+  background: rgba(255, 51, 68, 0.04);
+  border-color: rgba(255, 51, 68, 0.25);
   transform: translateX(3px);
 }
 
@@ -718,8 +722,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(199, 255, 61, 0.12);
-  border: 1px solid rgba(199, 255, 61, 0.3);
+  background: rgba(255, 51, 68, 0.12);
+  border: 1px solid rgba(255, 51, 68, 0.3);
   color: var(--accent-lime);
   display: flex;
   align-items: center;
@@ -769,6 +773,10 @@
   line-height: 1.2;
 }
 
+.comparison-scroll-hint {
+  display: none;
+}
+
 .comparison-table-scroll-container {
   width: 100%;
   overflow-x: auto;
@@ -807,13 +815,13 @@
 
 .comparison-table th.col-framework,
 .comparison-table td.col-framework {
-  background: rgba(199, 255, 61, 0.03);
-  border-left: 1px solid rgba(199, 255, 61, 0.2);
-  border-right: 1px solid rgba(199, 255, 61, 0.2);
+  background: rgba(255, 51, 68, 0.03);
+  border-left: 1px solid rgba(255, 51, 68, 0.2);
+  border-right: 1px solid rgba(255, 51, 68, 0.2);
 }
 
 .comparison-table thead th.col-framework {
-  background: rgba(199, 255, 61, 0.08);
+  background: rgba(255, 51, 68, 0.08);
   border-top: 3px solid var(--accent-lime);
 }
 
@@ -841,7 +849,7 @@
 }
 
 .comparison-table tbody tr:hover td.col-framework {
-  background: rgba(199, 255, 61, 0.06);
+  background: rgba(255, 51, 68, 0.06);
 }
 
 .feature-name-cell {
@@ -867,7 +875,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(199, 255, 61, 0.15);
+  background: rgba(255, 51, 68, 0.15);
   color: var(--accent-lime);
 }
 
@@ -889,15 +897,15 @@
 }
 
 .status-text-pill.daily {
-  background: rgba(199, 255, 61, 0.12);
+  background: rgba(43, 182, 115, 0.12);
   color: var(--accent-lime);
-  border: 1px solid rgba(199, 255, 61, 0.3);
+  border: 1px solid rgba(43, 182, 115, 0.3);
 }
 
 .status-text-pill.priority {
-  background: rgba(229, 185, 88, 0.12);
+  background: rgba(230, 57, 70, 0.12);
   color: var(--accent-gold);
-  border: 1px solid rgba(229, 185, 88, 0.3);
+  border: 1px solid rgba(230, 57, 70, 0.35);
 }
 
 .status-text-pill.limited {
@@ -907,9 +915,9 @@
 }
 
 .status-text-pill.available {
-  background: rgba(199, 255, 61, 0.1);
+  background: rgba(255, 51, 68, 0.1);
   color: var(--accent-lime);
-  border: 1px solid rgba(199, 255, 61, 0.25);
+  border: 1px solid rgba(255, 51, 68, 0.25);
 }
 
 .status-text-pill.na {
@@ -975,7 +983,7 @@
 }
 
 .faq-accordion-item.is-open {
-  border-color: rgba(199, 255, 61, 0.35);
+  border-color: rgba(255, 51, 68, 0.35);
   background: rgba(22, 22, 27, 0.95);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
@@ -1024,9 +1032,9 @@
 
 .faq-accordion-item.is-open .faq-toggle-icon {
   transform: rotate(45deg);
-  background: rgba(199, 255, 61, 0.15);
+  background: rgba(255, 51, 68, 0.15);
   color: var(--accent-lime);
-  border-color: rgba(199, 255, 61, 0.3);
+  border-color: rgba(255, 51, 68, 0.3);
 }
 
 .faq-accordion-content {
@@ -1055,7 +1063,7 @@
   padding: 8rem 0;
   position: relative;
   border-top: 1px solid var(--border-subtle);
-  background: radial-gradient(circle at 50% 100%, rgba(199, 255, 61, 0.06) 0%, rgba(7, 7, 8, 0) 70%);
+  background: radial-gradient(circle at 50% 100%, rgba(255, 51, 68, 0.06) 0%, rgba(7, 7, 8, 0) 70%);
 }
 
 .programs-final-cta-box {
@@ -1063,10 +1071,10 @@
   margin: 0 auto;
   text-align: center;
   padding: 4.5rem 3rem;
-  border: 1px solid rgba(199, 255, 61, 0.25);
+  border: 1px solid rgba(255, 51, 68, 0.25);
   border-radius: 6px;
   background: linear-gradient(180deg, rgba(18, 18, 22, 0.9) 0%, rgba(11, 11, 14, 0.9) 100%);
-  box-shadow: 0 0 50px rgba(199, 255, 61, 0.08), 0 25px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 50px rgba(255, 51, 68, 0.08), 0 25px 60px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(16px);
   position: relative;
 }
@@ -1108,7 +1116,7 @@
   justify-content: center;
   gap: 0.75rem;
   background-color: var(--accent-lime);
-  color: #050505;
+  color: #ffffff;
   font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 800;
@@ -1122,9 +1130,9 @@
 }
 
 .cta-apply-btn:hover {
-  background-color: #d8ff68;
+  background-color: #ff4d5e;
   transform: translateY(-2px);
-  box-shadow: 0 10px 35px rgba(199, 255, 61, 0.5);
+  box-shadow: 0 10px 35px rgba(255, 51, 68, 0.5);
 }
 
 .cta-apply-btn svg {
@@ -1136,14 +1144,545 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. RESPONSIVE DESIGN
+   7. CURRENCY SELECTOR TOOLBAR
+   -------------------------------------------------------------------------- */
+.programs-currency-bar-wrap {
+  margin: 0 auto 3.5rem;
+  max-width: 860px;
+}
+
+.programs-currency-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: rgba(18, 18, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 1rem 1.75rem;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.currency-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.currency-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.currency-select-label svg {
+  color: var(--accent-lime);
+}
+
+.currency-dropdown-select {
+  background: rgba(10, 10, 14, 0.95);
+  border: 1px solid rgba(255, 51, 68, 0.35);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.55rem 2.25rem 0.55rem 0.95rem;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff3344' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px;
+}
+
+.currency-dropdown-select:hover,
+.currency-dropdown-select:focus {
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 12px rgba(255, 51, 68, 0.3);
+}
+
+.currency-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.currency-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  box-shadow: 0 0 8px var(--accent-lime);
+  display: inline-block;
+}
+
+.currency-approx-note {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. ENROLLMENT & CHECKOUT MODAL
+   -------------------------------------------------------------------------- */
+.checkout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(4, 4, 6, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkout-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background: #0f0f13;
+  border: 1px solid rgba(255, 51, 68, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(255, 51, 68, 0.15);
+  overflow: hidden;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(24px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.checkout-modal-header {
+  padding: 1.5rem 1.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkout-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.checkout-modal-title {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.checkout-modal-close-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkout-modal-close-btn:hover {
+  background: rgba(255, 51, 68, 0.15);
+  border-color: var(--accent-lime);
+  color: #ffffff;
+}
+
+.checkout-modal-body {
+  padding: 1.75rem;
+  overflow-y: auto;
+}
+
+.checkout-plan-summary {
+  background: rgba(255, 51, 68, 0.05);
+  border: 1px solid rgba(255, 51, 68, 0.25);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkout-plan-name {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.checkout-plan-billing {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.checkout-plan-price-block {
+  text-align: right;
+}
+
+.checkout-plan-price {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-lime);
+}
+
+.checkout-plan-approx {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.checkout-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.checkout-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.checkout-form-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.checkout-form-input,
+.checkout-form-textarea {
+  background: rgba(18, 18, 22, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.checkout-form-input:focus,
+.checkout-form-textarea:focus {
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 10px rgba(255, 51, 68, 0.25);
+}
+
+.checkout-form-input::placeholder,
+.checkout-form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.checkout-security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+
+.checkout-security-notice svg {
+  color: var(--accent-lime);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.intake-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.intake-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .intake-grid-2,
+  .intake-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.intake-section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-lime);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.checkout-form-select {
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.checkout-form-select:focus {
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 10px rgba(255, 51, 68, 0.25);
+}
+
+.checkout-btn-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.05rem 1.5rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.25s ease;
+  width: 100%;
+  margin-top: 1rem;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+}
+
+.checkout-btn-whatsapp:hover:not(:disabled) {
+  background: #1eb857;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5);
+}
+
+.checkout-btn-whatsapp:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkout-btn-pay {
+  background: var(--accent-lime);
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.5rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.25s ease;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.checkout-btn-pay:hover:not(:disabled) {
+  background: #ffffff;
+  box-shadow: 0 0 25px rgba(255, 51, 68, 0.5);
+  transform: translateY(-1px);
+}
+
+.checkout-btn-pay:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success View */
+.checkout-success-view {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.checkout-success-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 51, 68, 0.12);
+  border: 2px solid var(--accent-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-lime);
+  margin-bottom: 1.25rem;
+}
+
+.checkout-success-title {
+  font-family: var(--font-headline);
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.checkout-success-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.checkout-receipt-details {
+  background: rgba(18, 18, 22, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+}
+
+.receipt-label {
+  color: var(--text-muted);
+}
+
+.receipt-value {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-open-whatsapp-receipt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #25d366;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  width: 100%;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+}
+
+.btn-open-whatsapp-receipt:hover {
+  background: #1eb857;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   COMPREHENSIVE RESPONSIVE DESIGN SYSTEM FOR PROGRAMS & PRICING
+   Tablets (1024px), Mobile Phones (768px), and Compact Smartphones (480px)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. TABLET SCREENS (<= 1024px)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
+  .programs-hero {
+    padding: 9rem 0 4.5rem;
+  }
+
+  .programs-hero-title {
+    font-size: clamp(2.2rem, 4.8vw, 3.25rem);
+  }
+
   .pricing-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
-    max-width: 620px;
+    gap: 2.25rem;
+    max-width: 580px;
     margin: 0 auto;
+  }
+
+  .pricing-card {
+    padding: 2.5rem 2rem;
   }
 
   .pricing-card.is-popular {
@@ -1156,8 +1695,8 @@
 
   .guarantee-card {
     grid-template-columns: 1fr;
-    gap: 3rem;
-    padding: 3rem 2.5rem;
+    gap: 2.5rem;
+    padding: 2.75rem 2rem;
     max-width: 680px;
     margin: 0 auto;
   }
@@ -1165,51 +1704,771 @@
   .guarantee-promise-card {
     padding: 2.25rem 2rem;
   }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 1.1rem 1.25rem;
+  }
 }
 
+/* --------------------------------------------------------------------------
+   B. MOBILE PHONE SCREENS (<= 768px)
+   -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
+  /* 1. Hero Section */
   .programs-hero {
-    padding: 8.5rem 0 4rem;
+    padding: 7.5rem 0 3.25rem;
   }
 
-  .pricing-cards-section,
-  .guarantee-section,
-  .comparison-section,
-  .faq-section,
-  .programs-final-cta-section {
-    padding: 4.5rem 0;
+  .programs-hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1.25rem;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .programs-hero-title {
+    font-size: clamp(1.85rem, 6.8vw, 2.65rem);
+    line-height: 1.18;
+    margin-bottom: 1.15rem;
+  }
+
+  .programs-hero-desc {
+    font-size: 0.98rem;
+    line-height: 1.62;
+    margin-bottom: 1.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .programs-currency-pill {
+    font-size: 0.74rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.85rem;
+    text-align: left;
+    max-width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .programs-currency-pill .pill-dot {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* 2. Currency Bar */
+  .programs-currency-bar-wrap {
+    margin: 0 auto 2.5rem;
+  }
+
+  .programs-currency-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding: 1.15rem 1.15rem;
+    border-radius: 6px;
+  }
+
+  .currency-bar-left {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .currency-select-label {
+    font-size: 0.74rem;
+  }
+
+  .currency-dropdown-select {
+    width: 100%;
+    font-size: 0.88rem;
+    padding: 0.7rem 2.25rem 0.7rem 0.85rem;
+    background-size: 14px;
+  }
+
+  .currency-bar-right {
+    font-size: 0.74rem;
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* 3. Pricing Cards Section */
+  .pricing-cards-section {
+    padding: 3.5rem 0;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .pricing-card-3d-wrap {
+    width: 100%;
   }
 
   .pricing-card {
-    padding: 2.25rem 1.75rem;
+    padding: 2rem 1.35rem;
+    border-radius: 6px;
+  }
+
+  .pricing-card.is-popular {
+    box-shadow: 0 0 25px rgba(255, 51, 68, 0.18), 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+
+  .card-header-badge-row {
+    margin-bottom: 0.75rem;
+  }
+
+  .card-plan-name {
+    font-size: 1.65rem;
+    margin-bottom: 0.45rem;
   }
 
   .card-plan-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
     min-height: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-price-block {
+    margin-bottom: 1.25rem;
+  }
+
+  .card-price-primary-row {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .card-price-aud {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    word-break: break-word;
+  }
+
+  .card-billing-period {
+    font-size: 0.88rem;
+  }
+
+  .card-features-list {
+    margin: 1.25rem 0;
+    gap: 0.75rem;
+  }
+
+  .card-feature-item {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    gap: 0.65rem;
+  }
+
+  .card-feature-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-guarantee-status {
+    font-size: 0.78rem;
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-cta-btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.88rem;
+    padding: 0.95rem 1.25rem;
+  }
+
+  /* 4. Results Guarantee Section */
+  .guarantee-section {
+    padding: 3.5rem 0;
   }
 
   .guarantee-card {
-    padding: 2.25rem 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+    padding: 1.75rem 1.15rem;
+    border-radius: 6px;
+    max-width: 100%;
+  }
+
+  .guarantee-promise-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 6px;
+  }
+
+  .guarantee-badge-wrap {
+    margin-bottom: 1.15rem;
   }
 
   .guarantee-giant-number {
-    font-size: 4rem;
+    font-size: clamp(4.25rem, 16vw, 5.5rem);
+  }
+
+  .guarantee-promise-label-top {
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+  }
+
+  .guarantee-promise-label-bottom {
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+  }
+
+  .guarantee-heading {
+    font-size: clamp(1.75rem, 6.5vw, 2.25rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .guarantee-desc {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .guarantee-availability-box {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .guarantee-availability-text {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .guarantee-checklist {
+    gap: 0.65rem;
+  }
+
+  .guarantee-check-item {
+    padding: 0.75rem 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .guarantee-check-text {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  /* 5. Comparison Table Section */
+  .comparison-section {
+    padding: 3.5rem 0;
+  }
+
+  .comparison-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .comparison-eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .comparison-heading {
+    font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+    line-height: 1.22;
+  }
+
+  .comparison-scroll-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-lime);
+    background: rgba(255, 51, 68, 0.08);
+    border: 1px solid rgba(255, 51, 68, 0.22);
+    border-radius: 4px;
+    padding: 0.55rem 0.85rem;
+    margin: 0 auto 1.15rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .comparison-table-scroll-container {
+    border-radius: 6px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .comparison-table {
+    min-width: 560px;
+  }
+
+  .comparison-table thead th {
+    font-size: 0.95rem;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .feature-name-cell {
+    font-size: 0.86rem;
+    width: 38%;
+  }
+
+  .feature-val-cell {
+    font-size: 0.82rem;
+    width: 20%;
+  }
+
+  /* 6. FAQ Section */
+  .faq-section {
+    padding: 3.5rem 0;
+  }
+
+  .faq-header {
+    margin-bottom: 2rem;
+  }
+
+  .faq-eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .faq-heading {
+    font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+  }
+
+  .faq-accordion-trigger {
+    padding: 1.15rem 1.1rem;
+    gap: 0.85rem;
+  }
+
+  .faq-question-text {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .faq-toggle-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+
+  .faq-accordion-body {
+    padding: 0 1.1rem 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
+  /* 7. Final Call to Action Section */
+  .programs-final-cta-section {
+    padding: 4rem 0;
   }
 
   .programs-final-cta-box {
-    padding: 3rem 1.75rem;
+    padding: 2.75rem 1.25rem;
+    border-radius: 6px;
+  }
+
+  .cta-eyebrow {
+    font-size: 0.72rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .cta-main-heading {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 1.75rem;
   }
 
   .cta-apply-btn {
     width: 100%;
-    padding: 1.15rem 1.75rem;
+    min-height: 48px;
+    font-size: 0.9rem;
+    padding: 1.05rem 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   C. PROGRAM APPLICATION & BODY INTAKE MODAL (<= 600px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .checkout-modal-backdrop {
+    padding: 0.75rem 0.5rem;
+    align-items: flex-end;
+  }
+
+  .checkout-modal-card {
+    max-height: 94vh;
+    border-radius: 8px 8px 0 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .checkout-modal-header {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .checkout-modal-title {
+    font-size: 1.05rem;
+  }
+
+  .checkout-modal-body {
+    padding: 1.15rem 1rem;
+  }
+
+  .checkout-plan-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .checkout-plan-price-block {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .checkout-plan-price {
+    font-size: 1.35rem;
+  }
+
+  /* Ensure inputs have 16px font-size to prevent automatic iOS Safari zooming */
+  .checkout-form-input,
+  .checkout-form-select,
+  .checkout-form-textarea {
+    font-size: 16px;
+    padding: 0.75rem 0.85rem;
+    min-height: 44px;
+  }
+
+  .checkout-btn-whatsapp {
+    padding: 0.95rem 1rem;
+    font-size: 0.88rem;
+    min-height: 48px;
+  }
+
+  .checkout-receipt-details {
+    padding: 1rem;
+  }
+
+  .receipt-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.55rem 0;
+  }
+
+  .btn-open-whatsapp-receipt {
+    font-size: 0.84rem;
+    padding: 0.9rem 1rem;
+    min-height: 48px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   D. COMPACT SMARTPHONES (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .programs-hero {
+    padding: 7rem 0 2.75rem;
+  }
+
+  .programs-hero-title {
+    font-size: 1.85rem;
+  }
+
+  .programs-hero-desc {
+    font-size: 0.92rem;
+  }
+
+  .programs-currency-pill {
+    font-size: 0.7rem;
+    gap: 0.45rem;
+  }
+
+  .pricing-card {
+    padding: 1.65rem 1.1rem;
+  }
+
+  .card-badge-popular,
+  .card-badge-blueprint,
+  .card-eyebrow-trial {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .card-plan-name {
+    font-size: 1.5rem;
+  }
+
+  .card-price-aud {
+    font-size: 1.95rem;
+  }
+
+  .card-cta-btn {
+    font-size: 0.84rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .guarantee-card {
+    padding: 1.5rem 0.95rem;
+  }
+
+  .guarantee-giant-number {
+    font-size: 4.25rem;
+  }
+
+  .programs-final-cta-box {
+    padding: 2.25rem 1rem;
+  }
+
+  .cta-main-heading {
+    font-size: 1.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   E. SMALL MOBILE TARGETED RESPONSIVENESS (<= 360px down to 320px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .programs-hero {
+    padding: 6rem 0 2.25rem !important;
+  }
+
+  .programs-hero-eyebrow {
+    font-size: 0.66rem !important;
+    padding: 0.3rem 0.65rem !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .programs-hero-title {
+    font-size: clamp(1.45rem, 6.8vw, 1.85rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .programs-hero-desc {
+    font-size: 0.86rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .programs-currency-bar {
+    padding: 0.85rem 0.75rem !important;
+  }
+
+  .currency-dropdown-select {
+    font-size: 0.82rem !important;
+    padding: 0.6rem 1.85rem 0.6rem 0.65rem !important;
+  }
+
+  .pricing-grid,
+  .pricing-grid.has-many-cards {
+    grid-template-columns: 1fr !important;
+    gap: 1.35rem !important;
+  }
+
+  .pricing-card {
+    padding: 1.35rem 0.85rem !important;
+  }
+
+  .card-badge-popular,
+  .card-badge-blueprint,
+  .card-eyebrow-trial {
+    font-size: 0.6rem !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+
+  .card-plan-name {
+    font-size: 1.35rem !important;
+  }
+
+  .card-plan-desc {
+    font-size: 0.84rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .card-price-aud {
+    font-size: 1.75rem !important;
+  }
+
+  .card-billing-period {
+    font-size: 0.8rem !important;
+  }
+
+  .card-features-list {
+    gap: 0.6rem !important;
+    margin: 1rem 0 !important;
+  }
+
+  .card-feature-item {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    gap: 0.5rem !important;
+  }
+
+  .card-guarantee-status {
+    font-size: 0.72rem !important;
+    padding: 0.5rem 0.65rem !important;
+  }
+
+  .card-cta-btn {
+    font-size: 0.8rem !important;
+    padding: 0.8rem 0.95rem !important;
+    min-height: 44px !important;
+  }
+
+  /* Results Guarantee Section */
+  .guarantee-card {
+    padding: 1.25rem 0.75rem !important;
+  }
+
+  .guarantee-promise-card {
+    padding: 1.25rem 0.75rem !important;
+  }
+
+  .guarantee-giant-number {
+    font-size: 3.5rem !important;
+  }
+
+  .guarantee-promise-label-top {
+    font-size: 0.82rem !important;
+  }
+
+  .guarantee-promise-label-bottom {
+    font-size: 1.05rem !important;
+  }
+
+  .guarantee-heading {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem) !important;
+  }
+
+  .guarantee-desc {
+    font-size: 0.85rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .guarantee-check-item {
+    padding: 0.6rem 0.65rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .guarantee-check-text {
+    font-size: 0.8rem !important;
+  }
+
+  /* Comparison Table Section */
+  .comparison-heading {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem) !important;
+  }
+
+  .comparison-scroll-hint {
+    font-size: 0.66rem !important;
+    padding: 0.45rem 0.65rem !important;
+  }
+
+  .comparison-table {
+    min-width: 480px !important;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 0.65rem 0.5rem !important;
+  }
+
+  .feature-name-cell {
+    font-size: 0.78rem !important;
+  }
+
+  .feature-val-cell {
+    font-size: 0.74rem !important;
+  }
+
+  /* FAQ Section */
+  .faq-heading {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem) !important;
   }
 
   .faq-accordion-trigger {
-    padding: 1.25rem 1.25rem;
+    padding: 0.95rem 0.75rem !important;
+    gap: 0.65rem !important;
+  }
+
+  .faq-question-text {
+    font-size: 0.86rem !important;
   }
 
   .faq-accordion-body {
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 0.75rem 0.95rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Final CTA Section */
+  .programs-final-cta-box {
+    padding: 1.85rem 0.75rem !important;
+  }
+
+  .cta-main-heading {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem) !important;
+  }
+
+  .cta-apply-btn {
+    font-size: 0.82rem !important;
+    padding: 0.85rem 1rem !important;
+  }
+
+  /* Program Application & Body Intake Modal */
+  .checkout-modal-backdrop {
+    padding: 0.35rem 0.2rem !important;
+  }
+
+  .checkout-modal-card {
+    border-radius: 6px 6px 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .checkout-modal-header {
+    padding: 0.85rem 0.75rem !important;
+  }
+
+  .checkout-modal-title {
+    font-size: 0.95rem !important;
+  }
+
+  .checkout-modal-body {
+    padding: 0.95rem 0.65rem !important;
+  }
+
+  .checkout-plan-summary {
+    padding: 0.75rem 0.65rem !important;
+  }
+
+  .checkout-plan-price {
+    font-size: 1.2rem !important;
+  }
+
+  .checkout-form-input,
+  .checkout-form-select,
+  .checkout-form-textarea {
+    padding: 0.65rem 0.75rem !important;
+    font-size: 16px !important;
+    min-height: 42px !important;
+  }
+
+  .checkout-btn-whatsapp {
+    font-size: 0.82rem !important;
+    padding: 0.85rem 0.95rem !important;
   }
 }
+

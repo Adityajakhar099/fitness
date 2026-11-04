@@ -152,11 +152,54 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
   const sectionRef = useRef(null);
   const wheelDiscRef = useRef(null);
   const cardRefs = useRef([]);
+  const podRefs = useRef([]);
   const podInnerRefs = useRef([]);
+  const pillsContainerRef = useRef(null);
   const scrollTriggerRef = useRef(null);
 
+  const [cards, setCards] = useState(TRANSFORMATION_CARDS);
   const [activeIndex, setActiveIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const fetchWheelCards = () => {
+      fetch('/api/transformations/wheel')
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.clients && Array.isArray(data.clients) && data.clients.length > 0) {
+            setCards(data.clients);
+            setActiveIndex((prev) => Math.min(prev, Math.max(0, data.clients.length - 1)));
+            setTimeout(() => {
+              ScrollTrigger.refresh();
+            }, 100);
+          }
+        })
+        .catch(() => {});
+    };
+
+    fetchWheelCards();
+
+    let eventSource = null;
+    try {
+      eventSource = new EventSource('/api/transformations/events');
+      eventSource.onmessage = (e) => {
+        try {
+          const parsed = JSON.parse(e.data);
+          if (parsed.type === 'TRANSFORMATIONS_UPDATED') {
+            fetchWheelCards();
+          }
+        } catch {}
+      };
+    } catch {}
+
+    const handleCustomUpdate = () => fetchWheelCards();
+    window.addEventListener('transformations-updated', handleCustomUpdate);
+
+    return () => {
+      if (eventSource) eventSource.close();
+      window.removeEventListener('transformations-updated', handleCustomUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -176,7 +219,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
         const { isDesktop, isTablet, reduceMotion } = context.conditions;
 
         // Accessible fallback for users with reduced motion or small mobile screens
-        if (reduceMotion || !isDesktop && !isTablet) {
+        if (reduceMotion || (!isDesktop && !isTablet)) {
           // Set initial card visible
           cardRefs.current.forEach((el, idx) => {
             if (el) {
@@ -190,7 +233,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
           return;
         }
 
-        // Set initial positions for all cards
+        // Set initial positions for all cards in the main showcase
         cardRefs.current.forEach((el, idx) => {
           if (!el) return;
           if (idx === 0) {
@@ -206,9 +249,23 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
           if (pod) gsap.set(pod, { rotation: 0 });
         });
 
+        // Orbital slot distribution:
+        // The wheel has 8 physical orbital positions spaced 45 degrees apart.
+        // The first 8 clients (indices 0 to 7) start visible in these slots.
+        // Clients beyond 8 (9th, 10th, etc.) start hidden (opacity: 0).
+        podRefs.current.forEach((pod, idx) => {
+          if (!pod) return;
+          if (idx < 8) {
+            gsap.set(pod, { opacity: 1, pointerEvents: 'auto' });
+          } else {
+            gsap.set(pod, { opacity: 0, pointerEvents: 'none' });
+          }
+        });
+
         // Master GSAP scrubbed timeline pinned to section
-        const totalCards = TRANSFORMATION_CARDS.length;
-        const stepAngle = TOTAL_ROTATION / (totalCards - 1); // 45 deg per step
+        const totalCards = cards.length;
+        const stepAngle = 45; // Exactly 45 degrees per step alignment
+        const scrollDistance = Math.max(2400, (totalCards - 1) * 600);
 
         const masterTl = gsap.timeline({
           scrollTrigger: {
@@ -216,7 +273,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
             pin: true,
             scrub: 0.9,
             start: 'top top',
-            end: '+=2400',
+            end: `+=${scrollDistance}`,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -234,14 +291,14 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
         scrollTriggerRef.current = masterTl.scrollTrigger;
 
         // Build continuous synchronized timeline for cards & wheel
-        // Each step has duration = 1.0 (with 0.4 dwell and 0.6 active transition)
+        // Each step has duration = 1.0 (with 0.35 dwell and 0.65 active transition)
         for (let i = 0; i < totalCards - 1; i++) {
           const fromCard = cardRefs.current[i];
           const toCard = cardRefs.current[i + 1];
           const startTime = i * 1.5;
           const transitionStart = startTime + 0.35; // Dwell period before moving
 
-          // 1. Wheel rotates smoothly clockwise by stepAngle (e.g. +45 deg)
+          // 1. Wheel rotates smoothly clockwise by stepAngle (+45 deg)
           masterTl.to(
             wheelDisc,
             {
@@ -301,6 +358,46 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
               transitionStart
             );
           }
+
+          // 5. Orbital Replacement:
+          // Once a person has completed a full 360-degree rotation (8 steps * 45° = 360°),
+          // fade that completed person out, and enter the next client (9th, 10th, etc.) continuously.
+          if (i + 1 >= 8) {
+            const oldIdx = i + 1 - 8;
+            const newIdx = i + 1;
+            const oldPod = podRefs.current[oldIdx];
+            const newPod = podRefs.current[newIdx];
+
+            if (oldPod) {
+              masterTl.to(
+                oldPod,
+                {
+                  opacity: 0,
+                  pointerEvents: 'none',
+                  ease: 'power2.inOut',
+                  duration: 0.45,
+                },
+                transitionStart
+              );
+            }
+
+            if (newPod) {
+              masterTl.fromTo(
+                newPod,
+                {
+                  opacity: 0,
+                  pointerEvents: 'none',
+                },
+                {
+                  opacity: 1,
+                  pointerEvents: 'auto',
+                  ease: 'power2.inOut',
+                  duration: 0.5,
+                },
+                transitionStart + 0.45
+              );
+            }
+          }
         }
       },
       section
@@ -309,30 +406,54 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
     return () => {
       mm.revert();
     };
-  }, []);
+  }, [cards]);
+
+  // Fallback card visibility update for mobile screen sizes
+  useEffect(() => {
+    if (window.innerWidth <= 768) {
+      cardRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        if (idx === activeIndex) {
+          gsap.set(el, { yPercent: 0, opacity: 1, pointerEvents: 'auto' });
+        } else {
+          gsap.set(el, { yPercent: 100, opacity: 0, pointerEvents: 'none' });
+        }
+      });
+    }
+  }, [activeIndex]);
+
+  // Auto-scroll stepper pill into view when active index changes
+  useEffect(() => {
+    const container = pillsContainerRef.current;
+    if (!container) return;
+    const activeBtn = container.querySelector('.stepper-pill-btn.is-active');
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeIndex]);
 
   const touchStartX = useRef(null);
 
   // Click handler to smoothly navigate to a card index
   const handleSelectCard = (index) => {
     const st = scrollTriggerRef.current;
-    if (st && window.innerWidth >= 1025) {
-      const targetProgress = index / (TRANSFORMATION_CARDS.length - 1);
+    if (st && window.innerWidth >= 769) {
+      const targetProgress = index / (cards.length - 1);
       const targetScroll = st.start + targetProgress * (st.end - st.start);
       window.scrollTo({
         top: targetScroll,
         behavior: 'smooth',
       });
     } else {
-      // Direct interactive switch for mobile & tablet
+      // Direct interactive switch for mobile
       setActiveIndex(index);
-      setScrollProgress(index / (TRANSFORMATION_CARDS.length - 1));
+      setScrollProgress(index / (cards.length - 1));
     }
   };
 
   const handleStepChange = (delta) => {
     const nextIdx = Math.min(
-      TRANSFORMATION_CARDS.length - 1,
+      cards.length - 1,
       Math.max(0, activeIndex + delta)
     );
     handleSelectCard(nextIdx);
@@ -389,7 +510,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
               <button
                 className="hud-arrow-btn"
                 onClick={() => handleStepChange(1)}
-                disabled={activeIndex === TRANSFORMATION_CARDS.length - 1}
+                disabled={activeIndex === cards.length - 1}
                 aria-label="Next Transformation"
               >
                 <ChevronRight size={16} />
@@ -397,7 +518,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
             </div>
 
             <div className="hud-counter">
-              CASE <span className="hud-counter-active">{TRANSFORMATION_CARDS[activeIndex].number}</span> / 0{TRANSFORMATION_CARDS.length}
+              CASE <span className="hud-counter-active">{cards[activeIndex]?.number || '01'}</span> / {String(cards.length).padStart(2, '0')}
             </div>
 
             <div className="hud-scroll-cue">
@@ -423,7 +544,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              {TRANSFORMATION_CARDS.map((card, idx) => (
+              {cards.map((card, idx) => (
                 <div
                   key={card.id}
                   ref={(el) => (cardRefs.current[idx] = el)}
@@ -536,7 +657,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
                     cx={WHEEL_CENTER}
                     cy={WHEEL_CENTER}
                     r={WHEEL_RADIUS - 50}
-                    stroke="rgba(199, 255, 61, 0.12)"
+                    stroke="rgba(255, 51, 68, 0.15)"
                     strokeWidth="1"
                   />
                   {/* Outer Secondary Orbit */}
@@ -574,7 +695,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
 
               {/* ROTATING DISC: Rotates clockwise by GSAP Scrub */}
               <div ref={wheelDiscRef} className="wheel-rotating-disc">
-                {TRANSFORMATION_CARDS.map((card, idx) => {
+                {cards.map((card, idx) => {
                   // Polar to Cartesian offset:
                   // Base angle in degrees on the disc
                   const rad = (card.baseAngle * Math.PI) / 180;
@@ -584,6 +705,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
                   return (
                     <div
                       key={card.id}
+                      ref={(el) => (podRefs.current[idx] = el)}
                       className={`wheel-card-pod ${activeIndex === idx ? 'is-active' : ''}`}
                       style={{
                         left: `${x}px`,
@@ -619,8 +741,8 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
 
         {/* Footer Navigation / Stepper Row */}
         <div className="wheel-stage-footer">
-          <div className="wheel-stepper-pills">
-            {TRANSFORMATION_CARDS.map((card, idx) => (
+          <div ref={pillsContainerRef} className="wheel-stepper-pills">
+            {cards.map((card, idx) => (
               <button
                 key={card.id}
                 className={`stepper-pill-btn ${activeIndex === idx ? 'is-active' : ''}`}
@@ -643,12 +765,12 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
               <span>PREV</span>
             </button>
             <span className="mobile-step-count">
-              {TRANSFORMATION_CARDS[activeIndex].number} / 0{TRANSFORMATION_CARDS.length}
+              {cards[activeIndex]?.number || '01'} / {String(cards.length).padStart(2, '0')}
             </span>
             <button
               className="btn-mobile-step"
               onClick={() => handleStepChange(1)}
-              disabled={activeIndex === TRANSFORMATION_CARDS.length - 1}
+              disabled={activeIndex === cards.length - 1}
             >
               <span>NEXT</span>
               <ChevronRight size={13} />

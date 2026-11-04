@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { INQUIRY_CONFIG, getWhatsAppUrl, isWhatsAppConfigured } from '../config/inquiryConfig';
+import { INQUIRY_CONFIG, getWhatsAppUrl, isWhatsAppConfigured, formatInquiryMessage } from '../config/inquiryConfig';
 import '../styles/inquiry.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -29,8 +29,9 @@ export function Inquire() {
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionStatus, setSubmissionStatus] = useState(null); // 'success' | 'error' | 'integration_pending' | null
+  const [submissionStatus, setSubmissionStatus] = useState(null); // 'whatsapp_opened' | 'error' | null
   const [statusMessage, setStatusMessage] = useState('');
+  const [preparedUrl, setPreparedUrl] = useState('');
 
   const heroRef = useRef(null);
   const formRef = useRef(null);
@@ -157,7 +158,7 @@ export function Inquire() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!validate()) {
@@ -169,100 +170,66 @@ export function Inquire() {
     setStatusMessage('');
 
     try {
+      // 1. Generate properly formatted WhatsApp message
+      const message = formatInquiryMessage(formData);
+
+      // 2. Build WhatsApp click-to-chat URL using recipient 919509974900
+      const whatsappUrl = getWhatsAppUrl(message);
+
+      if (!whatsappUrl) {
+        throw new Error('Coach WhatsApp number is not configured.');
+      }
+
+      setPreparedUrl(whatsappUrl);
+
+      // 3. Open WhatsApp conversation in a new tab / application
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+      // 4. Update status: Explain that WhatsApp has opened with inquiry prepared and user must press Send
+      setSubmissionStatus('whatsapp_opened');
+      setStatusMessage(
+        'WhatsApp has been opened with your inquiry prepared. Please press the Send button inside WhatsApp to deliver your message to Coach Utsav.'
+      );
+
+      // If an optional API endpoint is configured, forward a copy in the background
       if (INQUIRY_CONFIG.apiEndpoint) {
-        // Submit to configured backend endpoint
-        const response = await fetch(INQUIRY_CONFIG.apiEndpoint, {
+        fetch(INQUIRY_CONFIG.apiEndpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify({
+            ...formData,
+            formattedMessage: message,
+            submittedAt: new Date().toISOString(),
+          }),
+        }).catch((err) => {
+          console.warn('Optional background API submission failed:', err);
         });
-
-        if (response.ok) {
-          setSubmissionStatus('success');
-          setStatusMessage(
-            `Thank you, ${formData.name}. Your inquiry has been received directly by Coach Utsav. You will hear back on WhatsApp within 12 hours.`
-          );
-          setFormData({
-            name: '',
-            whatsapp: '',
-            email: '',
-            program: 'Pick one',
-            goal: '',
-          });
-        } else {
-          throw new Error(`Server returned an error status: ${response.status}`);
-        }
-      } else if (isWhatsAppConfigured()) {
-        // Direct WhatsApp dispatch configured
-        const inquiryText = `Hi Utsav, I'm interested in coaching.%0A%0A*Name:* ${encodeURIComponent(
-          formData.name
-        )}%0A*WhatsApp:* ${encodeURIComponent(formData.whatsapp)}%0A*Email:* ${encodeURIComponent(
-          formData.email || 'Not provided'
-        )}%0A*Program:* ${encodeURIComponent(formData.program)}%0A*Goal:* ${encodeURIComponent(
-          formData.goal
-        )}`;
-
-        const whatsappUrl = getWhatsAppUrl(inquiryText);
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
-        setSubmissionStatus('success');
-        setStatusMessage(
-          `Inquiry opened in WhatsApp! Send the message to Coach Utsav. You will hear back within 12 hours.`
-        );
-        setFormData({
-          name: '',
-          whatsapp: '',
-          email: '',
-          program: 'Pick one',
-          goal: '',
-        });
-      } else {
-        // No submission backend AND no WhatsApp phone number configured yet
-        // Do not invent an API endpoint or display a false success message
-        setSubmissionStatus('integration_pending');
-        setStatusMessage(
-          'Live submission integration pending: To receive inquiries directly, configure VITE_INQUIRY_API_ENDPOINT or VITE_WHATSAPP_NUMBER in your environment settings. Your entered information has been preserved below.'
-        );
       }
     } catch (err) {
       setSubmissionStatus('error');
       setStatusMessage(
-        'There was an issue processing your inquiry. Your details have been preserved. You can try again or message Coach Utsav directly.'
+        'There was an issue opening WhatsApp. Please make sure pop-ups are allowed or use the direct WhatsApp link below.'
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  // Direct WhatsApp click handler when number is not yet in .env
-  const handleDirectWhatsAppClick = (e) => {
-    e.preventDefault();
-    const url = getWhatsAppUrl();
-
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      // Direct mailto fallback with clear subject
-      const mailtoUrl = `mailto:${INQUIRY_CONFIG.coachEmail}?subject=${encodeURIComponent(
-        'Coaching Inquiry // Coach Utsav'
-      )}&body=${encodeURIComponent("Hi Utsav, I'm interested in coaching.")}`;
-      window.location.href = mailtoUrl;
-    }
-  };
-
-  const handleEmailFallbackSend = () => {
-    const subject = `Coaching Inquiry // ${formData.name || 'Athlete'}`;
-    const body = `Hi Coach Utsav,%0D%0A%0D%0AI would like to discuss coaching:%0D%0A%0D%0A• Name: ${encodeURIComponent(
-      formData.name
-    )}%0D%0A• WhatsApp: ${encodeURIComponent(formData.whatsapp)}%0D%0A• Email: ${encodeURIComponent(
-      formData.email || 'Not provided'
-    )}%0D%0A• Program: ${encodeURIComponent(formData.program)}%0D%0A• Fitness Goal: ${encodeURIComponent(
-      formData.goal
-    )}%0D%0A%0D%0ALooking forward to connecting!`;
-    window.location.href = `mailto:${INQUIRY_CONFIG.coachEmail}?subject=${subject}&body=${body}`;
+  const handleResetForm = () => {
+    setFormData({
+      name: '',
+      whatsapp: '',
+      email: '',
+      program: 'Pick one',
+      goal: '',
+    });
+    setErrors({});
+    setSubmissionStatus(null);
+    setStatusMessage('');
+    setPreparedUrl('');
   };
 
   return (
@@ -306,54 +273,59 @@ export function Inquire() {
                   </div>
 
                   {/* Submission Status Alerts */}
-                  {submissionStatus === 'success' && (
-                    <div className="inquiry-status-banner is-success" role="alert">
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                        <CheckCircle size={20} color="var(--accent-lime)" style={{ flexShrink: 0, marginTop: 2 }} />
-                        <div>
-                          <strong style={{ color: 'var(--accent-lime)', display: 'block', marginBottom: '0.25rem' }}>
-                            INQUIRY SUBMITTED
+                  {submissionStatus === 'whatsapp_opened' && (
+                    <div className="inquiry-status-banner is-whatsapp" role="alert" id="inquiry-status-banner">
+                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem' }}>
+                        <MessageSquare size={22} color="var(--accent-lime)" style={{ flexShrink: 0, marginTop: 2 }} />
+                        <div style={{ flex: 1 }}>
+                          <strong style={{ color: 'var(--accent-lime)', display: 'block', marginBottom: '0.35rem', letterSpacing: '0.04em' }}>
+                            WHATSAPP OPENED — ACTION REQUIRED
                           </strong>
-                          <span>{statusMessage}</span>
+                          <p style={{ margin: 0, color: '#e5e7eb', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                            WhatsApp has opened with your inquiry prepared. <strong>Please switch to WhatsApp and press the Send button</strong> to complete your submission to Coach Utsav (+91 95099 74900).
+                          </p>
+
+                          <div className="inquiry-banner-actions">
+                            {preparedUrl && (
+                              <a
+                                href={preparedUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inquiry-whatsapp-action-btn"
+                                id="btn-reopen-whatsapp"
+                              >
+                                <MessageSquare size={15} />
+                                <span>Open WhatsApp Again</span>
+                                <ArrowUpRight size={14} />
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              className="inquiry-reset-btn"
+                              onClick={handleResetForm}
+                              id="btn-reset-inquiry"
+                            >
+                              Start New Inquiry
+                            </button>
+                          </div>
+
+                          <span className="inquiry-whatsapp-limitation-note">
+                            Notice: Per WhatsApp platform standards, websites cannot silently deliver messages without user confirmation. Coach Utsav receives your inquiry the moment you tap Send in WhatsApp.
+                          </span>
                         </div>
                       </div>
                     </div>
                   )}
 
                   {submissionStatus === 'error' && (
-                    <div className="inquiry-status-banner is-error" role="alert">
+                    <div className="inquiry-status-banner is-error" role="alert" id="inquiry-status-banner">
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                         <AlertCircle size={20} color="#ff6b6b" style={{ flexShrink: 0, marginTop: 2 }} />
                         <div>
                           <strong style={{ color: '#ff6b6b', display: 'block', marginBottom: '0.25rem' }}>
-                            SUBMISSION FAILED
+                            UNABLE TO OPEN WHATSAPP
                           </strong>
                           <span>{statusMessage}</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {submissionStatus === 'integration_pending' && (
-                    <div className="inquiry-status-banner is-notice" role="alert">
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                        <AlertCircle size={20} color="var(--accent-gold)" style={{ flexShrink: 0, marginTop: 2 }} />
-                        <div>
-                          <strong style={{ color: 'var(--accent-gold)', display: 'block', marginBottom: '0.25rem', letterSpacing: '0.05em' }}>
-                            CONFIGURATION REQUIRED FOR LIVE SUBMISSIONS
-                          </strong>
-                          <span>{statusMessage}</span>
-                          <div style={{ marginTop: '0.85rem' }}>
-                            <button
-                              type="button"
-                              className="inquiry-fallback-btn"
-                              onClick={handleEmailFallbackSend}
-                              id="btn-inquiry-email-fallback"
-                            >
-                              <span>Email Inquiry to Coach Utsav</span>
-                              <ArrowUpRight size={14} />
-                            </button>
-                          </div>
                         </div>
                       </div>
                     </div>
@@ -512,31 +484,17 @@ export function Inquire() {
                   {/* Direct WhatsApp Contact */}
                   <div className="inquiry-direct-whatsapp-box">
                     <span>Or message me directly on</span>
-                    {isWhatsAppConfigured() ? (
-                      <a
-                        href={getWhatsAppUrl()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inquiry-whatsapp-link"
-                        id="inquiry-whatsapp-direct-link"
-                        aria-label="Message Coach Utsav directly on WhatsApp"
-                      >
-                        <span>WhatsApp</span>
-                        <ArrowUpRight size={14} />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className="inquiry-whatsapp-link"
-                        id="inquiry-whatsapp-direct-btn"
-                        onClick={handleDirectWhatsAppClick}
-                        aria-label="Message Coach Utsav directly"
-                        title="WhatsApp number pending configuration (VITE_WHATSAPP_NUMBER). Click to email directly."
-                      >
-                        <span>WhatsApp</span>
-                        <ArrowUpRight size={14} />
-                      </button>
-                    )}
+                    <a
+                      href={getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inquiry-whatsapp-link"
+                      id="inquiry-whatsapp-direct-link"
+                      aria-label="Message Coach Utsav directly on WhatsApp"
+                    >
+                      <span>WhatsApp</span>
+                      <ArrowUpRight size={14} />
+                    </a>
                   </div>
                 </div>
               </div>

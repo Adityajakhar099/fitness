@@ -223,6 +223,6 @@ export const FAQ_DATA = [
     id: 'faq-10',
     question: "How is your Results Guarantee different from other coaches'?",
     answer:
-      'Most coaches use guarantees merely as marketing slogans. The Results Guarantee is an optional add-on available on The Framework and The Blueprint for clients who are fully committed. You pay a small premium upfront. If you follow the plan for the full four months—completing your workouts, following your nutrition, submitting check-ins on time, and sticking to the recovery protocol—and do not see a measurable transformation, you receive every rupee of your coaching fee back.',
+      'Most coaches use guarantees merely as marketing slogans. The Results Guarantee is an optional add-on available on The Framework and The Blueprint for clients who are fully committed. You pay a premium upfront. If you follow the plan for the full four months—completing your workouts, following your nutrition, submitting check-ins on time, and sticking to the recovery protocol—and do not see a measurable transformation, you receive every rupee of your coaching fee back.',
   },
 ];

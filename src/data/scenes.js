@@ -9,7 +9,7 @@ export const SCENES = [
     headline: 'BUILT THROUGH DISCIPLINE.',
     description: 'Every rep. Every challenge. Every decision moves you forward.',
     position: 'left',
-    accent: '#C7FF3D',
+    accent: '#FF3344',
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ export const SCENES = [
     headline: 'EVERY MOVEMENT MATTERS.',
     description: 'Focus on your technique. Challenge your limits. Keep moving forward.',
     position: 'left',
-    accent: '#C7FF3D',
+    accent: '#FF3344',
   },
   {
     id: 4,
@@ -59,6 +59,6 @@ export const SCENES = [
     cta: 'EXPLORE PROGRAMS',
     ctaTarget: '#programs',
     position: 'center',
-    accent: '#C7FF3D',
+    accent: '#FF3344',
   },
 ];

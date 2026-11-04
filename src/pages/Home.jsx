@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { SmoothScroll } from '../components/SmoothScroll';
 import { Navbar } from '../components/Navbar';
 import { ScrollVideoHero } from '../components/ScrollVideoHero';
 import { CoachBio } from '../components/CoachBio';
+import { JourneyOfCoach } from '../components/JourneyOfCoach';
 import { FitnessPrograms } from '../components/FitnessPrograms';
 import { VideoMosaic } from '../components/VideoMosaic';
 import { CallToAction } from '../components/CallToAction';
@@ -18,7 +20,11 @@ export function Home() {
       const el = document.querySelector(location.hash);
       if (el) {
         setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
+          if (window.lenis) {
+            window.lenis.scrollTo(el, { offset: 0, duration: 1.2 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
         }, 150);
       }
     }
@@ -37,33 +43,39 @@ export function Home() {
   };
 
   return (
-    <div className="homepage-wrapper">
-      {/* Navigation */}
-      <Navbar
-        onOpenConsultation={handleOpenConsultation}
-        activeVideoMode={videoMode}
-        onToggleVideoMode={handleToggleVideoMode}
-      />
+    <SmoothScroll>
+      <div className="homepage-wrapper">
+        {/* Navigation */}
+        <Navbar
+          onOpenConsultation={handleOpenConsultation}
+          activeVideoMode={videoMode}
+          onToggleVideoMode={handleToggleVideoMode}
+        />
 
-      {/* Main Cinematic Scroll-Controlled Video Hero */}
-      <main>
-        <ScrollVideoHero activeVideoMode={videoMode} />
+        {/* Main Cinematic Scroll-Controlled Video Hero */}
+        <main>
+          <ScrollVideoHero activeVideoMode={videoMode} />
 
-        {/* Coach Biography Section — Utsav */}
-        <CoachBio />
+          {/* Coach Biography Section — Utsav */}
+          <CoachBio />
 
-        {/* Section D: Client Transformations */}
-        <FitnessPrograms onSelectProgram={handleSelectProgram} />
+          {/* Journey of the Coach — 3D Folding Text & 3D Card Carousel */}
+          <JourneyOfCoach />
 
-        {/* Section E: Cinematic Video Mosaic */}
-        <VideoMosaic />
+          {/* Section D: Client Transformations */}
+          <FitnessPrograms onSelectProgram={handleSelectProgram} />
 
-        {/* Section F: Call to Action */}
-        <CallToAction onOpenConsultation={handleOpenConsultation} />
-      </main>
+          {/* Section E: Cinematic Video Mosaic */}
+          <VideoMosaic />
 
-      {/* Footer */}
-      <Footer onOpenConsultation={handleOpenConsultation} />
-    </div>
+          {/* Section F: Call to Action */}
+          <CallToAction onOpenConsultation={handleOpenConsultation} />
+        </main>
+
+        {/* Footer */}
+        <Footer onOpenConsultation={handleOpenConsultation} />
+      </div>
+    </SmoothScroll>
   );
 }
+

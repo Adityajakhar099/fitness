@@ -36,57 +36,53 @@ export function FitnessPrograms() {
         const triggerStart = isMobile ? 'top 90%' : 'top 85%';
 
         // Header text smooth appearance animation
-        gsap.fromTo(
+        gsap.from(
           '.transformation-header > *',
-          { opacity: 0, y: headerY, filter: reduceMotion ? 'none' : 'blur(4px)' },
           {
-            opacity: 1,
-            y: 0,
-            filter: 'blur(0px)',
+            opacity: 0,
+            y: headerY,
             duration: 0.85,
             stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: '.transformation-header',
               start: triggerStart,
-              toggleActions: 'play reverse play reverse',
-              invalidateOnRefresh: true,
+              toggleActions: 'play none none none',
+              once: true,
             },
           }
         );
 
         // Visual photos and story card pop-up animation
-        gsap.fromTo(
+        gsap.from(
           '.home-transformation-showcase',
-          { opacity: 0, y: cardY },
           {
-            opacity: 1,
-            y: 0,
+            opacity: 0,
+            y: cardY,
             duration: 0.85,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: '.home-transformation-showcase',
               start: triggerStart,
-              toggleActions: 'play reverse play reverse',
-              invalidateOnRefresh: true,
+              toggleActions: 'play none none none',
+              once: true,
             },
           }
         );
 
         // Footer view more button animation
-        gsap.fromTo(
+        gsap.from(
           '.transformations-footer-action',
-          { opacity: 0, y: 25 },
           {
-            opacity: 1,
-            y: 0,
+            opacity: 0,
+            y: 25,
             duration: 0.7,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: '.transformations-footer-action',
               start: 'top 95%',
-              toggleActions: 'play reverse play reverse',
-              invalidateOnRefresh: true,
+              toggleActions: 'play none none none',
+              once: true,
             },
           }
         );
@@ -99,7 +95,7 @@ export function FitnessPrograms() {
 
   return (
     <section
-      id="programs"
+      id="transformations"
       ref={sectionRef}
       className="section-programs section-client-showcase"
       aria-label="Client Transformation Showcase"
@@ -142,12 +138,15 @@ export function FitnessPrograms() {
           {/* Narrative Story Content */}
           <div className="home-transformation-narrative">
             <div className="story-badge-row">
-              <span className="mono-tag story-gold-tag">CLIENT TRANSFORMATION</span>
-              <span className="story-client-pill">CASE STUDY: PRATEEK</span>
+              <div className="transformation-tag-badge" style={{ marginBottom: 0 }}>
+                <span className="tag-dot"></span>
+                <span>CLIENT TRANSFORMATION // CASE STUDY: PRATEEK</span>
+              </div>
             </div>
 
             <h3 className="home-story-headline">
-              Two months of <span className="gold-accent-italic">real work.</span>
+              <span className="headline-line-top" style={{ display: 'inline' }}>TWO MONTHS OF </span>
+              <span className="headline-line-bottom" style={{ display: 'inline' }}>REAL WORK.</span>
             </h3>
 
             <p className="home-story-description">
