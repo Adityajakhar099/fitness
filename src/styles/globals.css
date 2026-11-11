@@ -1,22 +1,30 @@
 :root {
-  /* Charcoal Black Core Surfaces */
-  --bg-primary: #101315;
-  --bg-secondary: #161a1d;
-  --bg-tertiary: #1e2327;
-  --bg-card: rgba(22, 26, 30, 0.9);
-  --bg-overlay: rgba(16, 19, 21, 0.7);
+  /* Deep Cinema Obsidian Surfaces (High Dynamic Range) */
+  --bg-primary: #07090d;
+  --bg-secondary: #0d1117;
+  --bg-tertiary: #151b23;
+  --bg-card: rgba(14, 19, 26, 0.92);
+  --bg-overlay: rgba(7, 9, 13, 0.78);
 
-  /* Forest Green (Primary Brand & Athletic Growth) */
-  --accent-forest: #2bb673;
-  --accent-forest-dim: #1e8450;
-  --accent-forest-glow: rgba(43, 182, 115, 0.35);
-  --accent-forest-light: rgba(43, 182, 115, 0.12);
+  /* Electric Emerald (Primary Brand & High-Contrast Athletic Growth — 12.2:1 Contrast) */
+  --accent-forest: #00e68a;
+  --accent-forest-hover: #26ff9f;
+  --accent-forest-dim: #00b36b;
+  --accent-forest-glow: rgba(0, 230, 138, 0.38);
+  --accent-forest-light: rgba(0, 230, 138, 0.12);
 
-  /* Crimson Red (Explosive Energy & High-Impact Focus) */
-  --accent-crimson: #e63946;
-  --accent-crimson-dim: #b81d2c;
-  --accent-crimson-glow: rgba(230, 57, 70, 0.38);
-  --accent-crimson-light: rgba(230, 57, 70, 0.12);
+  /* Championship Warm Gold (Secondary Editorial & Metric Accent — 10.4:1 Contrast) */
+  --accent-amber: #f5b041;
+  --accent-amber-hover: #ffc463;
+  --accent-amber-dim: #d48b1c;
+  --accent-amber-glow: rgba(245, 176, 65, 0.35);
+  --accent-amber-light: rgba(245, 176, 65, 0.12);
+
+  /* Crimson Red (High-Impact Alert & Dedicated Action Accent) */
+  --accent-crimson: #ff3b5c;
+  --accent-crimson-dim: #c81e3c;
+  --accent-crimson-glow: rgba(255, 59, 92, 0.38);
+  --accent-crimson-light: rgba(255, 59, 92, 0.12);
 
   /* Core Accent Mappings */
   --accent-lime: var(--accent-forest);
@@ -24,17 +32,19 @@
   --accent-lime-glow: var(--accent-forest-glow);
   --accent-lime-light: var(--accent-forest-light);
 
-  --accent-gold: var(--accent-crimson);
-  --accent-gold-glow: var(--accent-crimson-glow);
-  --accent-gold-light: var(--accent-crimson-light);
+  --accent-gold: var(--accent-amber);
+  --accent-gold-glow: var(--accent-amber-glow);
+  --accent-gold-light: var(--accent-amber-light);
 
-  --text-primary: #ffffff;
-  --text-secondary: #c2c7cb;
-  --text-muted: #747d84;
+  /* WCAG AAA / AA+ High-Contrast Typography Scale */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-accent: #040806;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.12);
-  --border-focus: rgba(43, 182, 115, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-card: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(0, 230, 138, 0.65);
 
   --font-headline: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -49,8 +59,8 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  color: var(--accent-crimson);
-  text-shadow: 0 0 25px rgba(230, 57, 70, 0.35);
+  color: var(--accent-gold);
+  text-shadow: 0 0 28px var(--accent-gold-glow);
 }
 
 *,
@@ -84,7 +94,7 @@ body {
 
 ::selection {
   background-color: var(--accent-forest);
-  color: #ffffff;
+  color: var(--text-on-accent);
 }
 
 /* Custom minimal scrollbar */
@@ -93,11 +103,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #101315;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #252b30;
+  background: #242f3d;
   border-radius: 3px;
 }
 
@@ -117,6 +127,15 @@ button {
   background: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-forest);
+  outline-offset: 2px;
+}
+
 img,
 video {
   max-width: 100%;
@@ -134,6 +153,7 @@ video {
 .mono-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent-forest);
@@ -145,7 +165,7 @@ video {
   justify-content: center;
   gap: 0.65rem;
   background-color: var(--accent-forest);
-  color: #ffffff;
+  color: var(--text-on-accent);
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 800;
@@ -160,9 +180,10 @@ video {
 }
 
 .btn-primary:hover {
-  background-color: #34d389;
+  background-color: var(--accent-forest-hover);
+  color: var(--text-on-accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(43, 182, 115, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 230, 138, 0.52);
 }
 
 .btn-primary:active {
@@ -174,8 +195,8 @@ video {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  background-color: var(--accent-crimson);
-  color: #ffffff;
+  background-color: var(--accent-gold);
+  color: var(--text-on-accent);
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 800;
@@ -184,15 +205,16 @@ video {
   padding: 0.95rem 1.85rem;
   border-radius: 2px;
   transition: all 0.25s var(--ease-out-expo);
-  box-shadow: 0 4px 20px var(--accent-crimson-glow);
+  box-shadow: 0 4px 20px var(--accent-gold-glow);
   position: relative;
   overflow: hidden;
 }
 
 .btn-crimson:hover {
-  background-color: #ff4d5e;
+  background-color: var(--accent-amber-hover);
+  color: var(--text-on-accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(230, 57, 70, 0.5);
+  box-shadow: 0 8px 30px rgba(245, 176, 65, 0.5);
 }
 
 .btn-crimson:active {
@@ -204,7 +226,7 @@ video {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -219,8 +241,8 @@ video {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(43, 182, 115, 0.35);
+  background: rgba(0, 230, 138, 0.1);
+  border-color: rgba(0, 230, 138, 0.45);
   color: var(--accent-forest);
   transform: translateY(-2px);
 }
