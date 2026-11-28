@@ -307,6 +307,134 @@ app.post('/api/admin/logout', (req, res) => {
   return res.json({ ok: true, message: 'Logged out successfully.' });
 });
 
+// PUT /api/admin/account/username — Change admin username
+app.put('/api/admin/account/username', requireAdminAuth, (req, res) => {
+  const { newUsername, currentPassword } = req.body || {};
+
+  if (!newUsername || !currentPassword) {
+    return res.status(400).json({ error: 'New username and current password are required.' });
+  }
+
+  const cleanUsername = String(newUsername).trim();
+  if (cleanUsername.length < 3 || cleanUsername.length > 50) {
+    return res.status(400).json({ error: 'Username must be between 3 and 50 characters.' });
+  }
+  if (!/^[a-zA-Z0-9._-]+$/.test(cleanUsername)) {
+    return res.status(400).json({
+      error: 'Username may only contain letters, numbers, dots, underscores, and hyphens.',
+    });
+  }
+
+  const adminRecord = db.prepare('SELECT * FROM admins WHERE id = ?').get(req.admin.id);
+  if (!adminRecord) {
+    return res.status(404).json({ error: 'Admin account not found.' });
+  }
+
+  if (!bcrypt.compareSync(String(currentPassword), adminRecord.password_hash)) {
+    return res.status(400).json({ error: 'Current password is incorrect.' });
+  }
+
+  if (cleanUsername === adminRecord.username) {
+    return res.status(400).json({ error: 'New username must be different from your current username.' });
+  }
+
+  const existingUser = db
+    .prepare('SELECT id FROM admins WHERE username = ? AND id != ?')
+    .get(cleanUsername, adminRecord.id);
+
+  if (existingUser) {
+    return res.status(409).json({ error: 'That username is already in use.' });
+  }
+
+  db.prepare('UPDATE admins SET username = ? WHERE id = ?').run(cleanUsername, adminRecord.id);
+
+  const token = jwt.sign(
+    { id: adminRecord.id, username: cleanUsername, email: adminRecord.email, role: 'admin' },
+    JWT_SECRET,
+    { expiresIn: '8h' }
+  );
+
+  res.cookie('admin_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 8 * 60 * 60 * 1000,
+    path: '/',
+  });
+
+  return res.json({
+    ok: true,
+    token,
+    admin: {
+      id: adminRecord.id,
+      username: cleanUsername,
+      email: adminRecord.email,
+      role: 'admin',
+    },
+    message: `Username updated to "${cleanUsername}" successfully.`,
+  });
+});
+
+// PUT /api/admin/account/password — Change admin password
+app.put('/api/admin/account/password', requireAdminAuth, (req, res) => {
+  const { currentPassword, newPassword, confirmPassword } = req.body || {};
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ error: 'Current password and new password are required.' });
+  }
+
+  const nextPassword = String(newPassword);
+  if (nextPassword.length < 8) {
+    return res.status(400).json({ error: 'New password must be at least 8 characters long.' });
+  }
+
+  if (confirmPassword !== undefined && nextPassword !== String(confirmPassword)) {
+    return res.status(400).json({ error: 'New password and confirmation do not match.' });
+  }
+
+  const adminRecord = db.prepare('SELECT * FROM admins WHERE id = ?').get(req.admin.id);
+  if (!adminRecord) {
+    return res.status(404).json({ error: 'Admin account not found.' });
+  }
+
+  if (!bcrypt.compareSync(String(currentPassword), adminRecord.password_hash)) {
+    return res.status(400).json({ error: 'Current password is incorrect.' });
+  }
+
+  if (bcrypt.compareSync(nextPassword, adminRecord.password_hash)) {
+    return res.status(400).json({ error: 'New password must be different from your current password.' });
+  }
+
+  const newHash = bcrypt.hashSync(nextPassword, 10);
+  db.prepare('UPDATE admins SET password_hash = ? WHERE id = ?').run(newHash, adminRecord.id);
+
+  const token = jwt.sign(
+    { id: adminRecord.id, username: adminRecord.username, email: adminRecord.email, role: 'admin' },
+    JWT_SECRET,
+    { expiresIn: '8h' }
+  );
+
+  res.cookie('admin_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 8 * 60 * 60 * 1000,
+    path: '/',
+  });
+
+  return res.json({
+    ok: true,
+    token,
+    admin: {
+      id: adminRecord.id,
+      username: adminRecord.username,
+      email: adminRecord.email,
+      role: 'admin',
+    },
+    message: 'Password updated successfully.',
+  });
+});
+
 // ============================================================================
 // 2. ADMIN STATS & CLIENT MANAGEMENT (PROTECTED)
 // ============================================================================

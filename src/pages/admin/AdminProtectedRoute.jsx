@@ -11,25 +11,27 @@ export function AdminProtectedRoute({ children }) {
       <div
         style={{
           minHeight: '100vh',
-          background: '#101315',
+          background: '#050506',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#2bb673',
-          fontFamily: 'monospace',
-          letterSpacing: '0.15em',
-          gap: '1rem',
+          color: '#f6f3ec',
+          fontFamily: "'Space Grotesk', monospace",
+          fontSize: '0.75rem',
+          letterSpacing: '0.24em',
+          gap: '1.25rem',
         }}
       >
         <div
           style={{
-            width: 32,
-            height: 32,
-            border: '2px solid rgba(43, 182, 115, 0.2)',
-            borderTopColor: '#2bb673',
+            width: 40,
+            height: 40,
+            border: '2px solid rgba(224, 26, 48, 0.22)',
+            borderTopColor: '#e01a30',
             borderRadius: '50%',
-            animation: 'spin 0.8s linear infinite',
+            animation: 'spin 0.75s linear infinite',
+            boxShadow: '0 0 24px rgba(224, 26, 48, 0.35)',
           }}
         />
         <span>VERIFYING ADMIN CREDENTIALS...</span>

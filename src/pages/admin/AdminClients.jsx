@@ -191,8 +191,8 @@ export function AdminClients() {
       {/* Header */}
       <div className="admin-page-header">
         <div>
-          <span className="admin-page-eyebrow">PORTFOLIO & DATABASE RECORDS</span>
-          <h1 className="admin-page-title">CLIENT MANAGEMENT</h1>
+          <span className="admin-page-eyebrow">PORTFOLIO &amp; DATABASE RECORDS</span>
+          <h1 className="admin-page-title">Client Management.</h1>
           <p className="admin-page-subtitle">
             Create, edit, publish, or reorder client transformation stories and circular wheel positioning.
           </p>

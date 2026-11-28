@@ -197,9 +197,9 @@ export function AdminJourneyCards() {
       <div className="admin-page-header">
         <div>
           <span className="admin-page-eyebrow">COACH UTSAV // 3D TIMELINE CMS</span>
-          <h1 className="admin-page-title">COACH'S JOURNEY MILESTONE CARDS</h1>
+          <h1 className="admin-page-title">Coach&apos;s Journey Milestones.</h1>
           <p className="admin-page-subtitle">
-            Manage the visual 3D milestone cards powering the Coach's Journey timeline carousel on the website.
+            Manage the visual 3D milestone cards powering the Coach&apos;s Journey timeline carousel on the website.
           </p>
         </div>
 

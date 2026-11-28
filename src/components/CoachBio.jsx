@@ -108,7 +108,7 @@ export function CoachBio() {
     if (reflectionRef.current) {
       const glareX = (x / rect.width) * 100;
       const glareY = (y / rect.height) * 100;
-      reflectionRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(0, 230, 138, 0.18) 0%, transparent 60%)`;
+      reflectionRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(247, 166, 28, 0.2) 0%, transparent 60%)`;
       reflectionRef.current.style.opacity = '1';
     }
   };
@@ -309,11 +309,11 @@ export function CoachBio() {
         textTl.fromTo(
           '.coach-highlight',
           {
-            textShadow: '0 0 0px rgba(0, 230, 138, 0)',
+            textShadow: '0 0 0px rgba(247, 166, 28, 0)',
             scale: 0.97,
           },
           {
-            textShadow: '0 0 30px rgba(0, 230, 138, 0.55), 0 0 60px rgba(0, 230, 138, 0.22)',
+            textShadow: '0 0 30px rgba(247, 166, 28, 0.55), 0 0 60px rgba(247, 166, 28, 0.22)',
             scale: 1,
             duration: 0.8,
             ease: 'power2.out',

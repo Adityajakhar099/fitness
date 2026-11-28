@@ -15,6 +15,7 @@ import {
   TrendingUp,
   Layers,
   Compass,
+  Settings,
 } from 'lucide-react';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider';
@@ -174,35 +175,71 @@ export function AdminDashboard() {
 
   return (
     <div className="admin-dashboard-page">
-      {/* Page Header */}
-      <div className="admin-page-header">
-        <div>
-          <span className="admin-page-eyebrow">CMS MANAGEMENT OVERVIEW</span>
-          <h1 className="admin-page-title">ADMIN DASHBOARD</h1>
-          <p className="admin-page-subtitle">
-            Manage your verified transformation records, circular showcase wheel, and public portfolio.
-          </p>
+      {/* Tsushima Editorial Command Hero */}
+      <section className="admin-tsushima-hero">
+        <div className="admin-tsushima-hero-watermark" aria-hidden="true">
+          UTSAV
         </div>
 
-        <div className="admin-header-actions">
-          <Link to="/admin/journey" className="btn-admin-secondary" id="btn-dashboard-coach-journey">
-            <Compass size={15} />
-            <span>Coach Journey</span>
-          </Link>
-          <Link to="/admin/programs" className="btn-admin-secondary" id="btn-dashboard-manage-programs">
-            <Layers size={15} />
-            <span>Manage Programs</span>
-          </Link>
-          <Link to="/admin/clients/new" className="btn-admin-primary" id="btn-dashboard-add-client">
-            <UserPlus size={16} strokeWidth={2.5} />
-            <span>Add Client</span>
-          </Link>
-          <Link to="/admin/clients" className="btn-admin-secondary" id="btn-dashboard-manage-all">
-            <Users size={15} />
-            <span>Manage All Clients</span>
-          </Link>
+        <div className="admin-hero-copy">
+          <span className="admin-page-eyebrow">CMS COMMAND SANCTUARY // EDITION &apos;26</span>
+          <h1 className="admin-page-title">Forge transformations that endure.</h1>
+          <p className="admin-page-subtitle">
+            Orchestrate your verified client portfolio, control the 360° orbital showcase wheel,
+            manage coaching programs, and maintain administrator security in real time.
+          </p>
+
+          <div className="admin-hero-actions">
+            <Link to="/admin/clients/new" className="btn-admin-primary" id="btn-dashboard-add-client">
+              <UserPlus size={15} strokeWidth={2.5} />
+              <span>Add Client</span>
+            </Link>
+            <Link to="/admin/clients" className="admin-editorial-link" id="btn-dashboard-manage-all">
+              <span>All Clients</span>
+              <ArrowRight size={13} />
+            </Link>
+            <Link to="/admin/programs" className="admin-editorial-link" id="btn-dashboard-manage-programs">
+              <span>Programs</span>
+              <ArrowRight size={13} />
+            </Link>
+            <Link to="/admin/journey" className="admin-editorial-link" id="btn-dashboard-coach-journey">
+              <span>Coach Journey</span>
+              <ArrowRight size={13} />
+            </Link>
+            <Link to="/admin/settings" className="admin-editorial-link" id="btn-dashboard-account-settings">
+              <Settings size={13} />
+              <span>Account</span>
+            </Link>
+          </div>
         </div>
-      </div>
+
+        {/* Iconic Rising Sun Orbital Medallion */}
+        <div className="admin-sun-medallion" aria-hidden="true">
+          <svg className="admin-sun-orbit-svg" viewBox="0 0 180 180">
+            <defs>
+              <path
+                id="adminOrbitTextPath"
+                d="M 90, 90 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"
+              />
+            </defs>
+            <text
+              fill="rgba(246, 243, 236, 0.58)"
+              fontSize="9.2"
+              fontFamily="Space Grotesk, monospace"
+              letterSpacing="3.4"
+              fontWeight="600"
+            >
+              <textPath href="#adminOrbitTextPath" startOffset="0%">
+                COACH UTSAV • TRANSFORMATION CMS • LIVE •
+              </textPath>
+            </text>
+          </svg>
+          <div className="admin-sun-disc">
+            <span className="admin-sun-disc-value">{stats.publishedCount}</span>
+            <span className="admin-sun-disc-label">LIVE STORIES</span>
+          </div>
+        </div>
+      </section>
 
       {/* Alerts */}
       {errorMessage && (
@@ -278,33 +315,23 @@ export function AdminDashboard() {
           <div>
             <h2
               style={{
-                fontFamily: 'var(--font-headline, sans-serif)',
-                fontSize: '1.15rem',
-                fontWeight: 800,
-                textTransform: 'uppercase',
-                color: '#fff',
+                fontFamily: 'var(--admin-font-serif)',
+                fontSize: '1.35rem',
+                fontWeight: 600,
+                color: 'var(--admin-text-primary)',
                 margin: 0,
               }}
             >
-              TRANSFORMATION DIRECTORY
+              Transformation Directory
             </h2>
             <span style={{ fontSize: '0.82rem', color: 'var(--admin-text-muted)' }}>
               Real database records powering the circular wheel and public portfolio.
             </span>
           </div>
 
-          <Link
-            to="/admin/clients"
-            style={{
-              color: 'var(--admin-lime)',
-              fontFamily: 'var(--font-mono, monospace)',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              textDecoration: 'none',
-              letterSpacing: '0.05em',
-            }}
-          >
-            VIEW FULL TABLE →
+          <Link to="/admin/clients" className="admin-editorial-link">
+            <span>View Full Directory</span>
+            <ArrowRight size={13} />
           </Link>
         </div>
 

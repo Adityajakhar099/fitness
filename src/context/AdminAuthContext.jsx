@@ -131,6 +131,18 @@ export function AdminAuthProvider({ children }) {
     return response;
   };
 
+  const updateAdminSession = (updatedAdmin, newToken) => {
+    if (updatedAdmin) {
+      setAdmin(updatedAdmin);
+    }
+    if (newToken) {
+      setToken(newToken);
+      try {
+        localStorage.setItem('coach_admin_token', newToken);
+      } catch {}
+    }
+  };
+
   return (
     <AdminAuthContext.Provider
       value={{
@@ -142,6 +154,7 @@ export function AdminAuthProvider({ children }) {
         logout,
         checkAuth,
         authFetch,
+        updateAdminSession,
       }}
     >
       {children}

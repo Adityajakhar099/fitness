@@ -657,7 +657,7 @@ export function ScrollWheelShowcase({ onOpenConsultation }) {
                     cx={WHEEL_CENTER}
                     cy={WHEEL_CENTER}
                     r={WHEEL_RADIUS - 50}
-                    stroke="rgba(0, 230, 138, 0.18)"
+                    stroke="rgba(247, 166, 28, 0.22)"
                     strokeWidth="1"
                   />
                   {/* Outer Secondary Orbit */}

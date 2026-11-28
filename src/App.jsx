@@ -23,6 +23,7 @@ import { AdminPrograms } from './pages/admin/AdminPrograms';
 import { AdminProgramForm } from './pages/admin/AdminProgramForm';
 import { AdminJourneyCards } from './pages/admin/AdminJourneyCards';
 import { AdminJourneyCardForm } from './pages/admin/AdminJourneyCardForm';
+import { AdminSettings } from './pages/admin/AdminSettings';
 
 function App() {
   return (
@@ -59,6 +60,7 @@ function App() {
             <Route path="journey" element={<AdminJourneyCards />} />
             <Route path="journey/new" element={<AdminJourneyCardForm />} />
             <Route path="journey/:id/edit" element={<AdminJourneyCardForm />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
 
           {/* Catch-all redirect */}

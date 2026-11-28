@@ -231,7 +231,7 @@ export function AdminPrograms() {
       <div className="admin-page-header">
         <div>
           <span className="admin-page-eyebrow">COACHING TIERS &amp; PRICING</span>
-          <h1 className="admin-page-title">Manage Programs</h1>
+          <h1 className="admin-page-title">Manage Programs.</h1>
           <p className="admin-page-subtitle">
             Configure, edit, and reorder public coaching programs with live multi-currency conversion.
           </p>
