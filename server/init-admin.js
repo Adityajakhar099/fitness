@@ -19,7 +19,7 @@ if (fs.existsSync(envPath)) {
   });
 }
 
-const dbDir = path.join(process.cwd(), 'server', 'data');
+const dbDir = process.env.DATA_DIR || path.join(process.cwd(), 'server', 'data');
 if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }

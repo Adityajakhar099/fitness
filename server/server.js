@@ -18,7 +18,7 @@ if (fs.existsSync(envPath)) {
     const trimmed = line.trim();
     if (trimmed && !trimmed.startsWith('#')) {
       const [key, ...vals] = trimmed.split('=');
-      if (key && vals.length > 0) {
+      if (key && vals.length > 0 && process.env[key.trim()] === undefined) {
         process.env[key.trim()] = vals.join('=').trim();
       }
     }
@@ -28,18 +28,32 @@ if (fs.existsSync(envPath)) {
 const JWT_SECRET = process.env.JWT_SECRET || 'utsav_admin_jwt_secret_key_2026_fitness_default';
 
 // Database setup
-const dbDir = path.join(process.cwd(), 'server', 'data');
+const dbDir = process.env.DATA_DIR || path.join(process.cwd(), 'server', 'data');
 if (!fs.existsSync(dbDir)) {
   fs.mkdirSync(dbDir, { recursive: true });
 }
 const dbPath = path.join(dbDir, 'fitness.db');
+// First boot on a fresh persistent disk: seed it with the database committed in the repo
+const seedDbPath = path.join(process.cwd(), 'server', 'data', 'fitness.db');
+if (!fs.existsSync(dbPath) && dbPath !== seedDbPath && fs.existsSync(seedDbPath)) {
+  fs.copyFileSync(seedDbPath, dbPath);
+  console.log(`Seeded database from ${seedDbPath}`);
+}
 export const db = new DatabaseSync(dbPath);
 initDatabase(db);
 
 // Uploads configuration
-const uploadDir = path.join(process.cwd(), 'public', 'uploads');
+export const uploadDir = process.env.UPLOAD_DIR || path.join(process.cwd(), 'public', 'uploads');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
+}
+// Seed a fresh upload dir with images committed in public/uploads
+const seedUploadDir = path.join(process.cwd(), 'public', 'uploads');
+if (uploadDir !== seedUploadDir && fs.existsSync(seedUploadDir)) {
+  for (const f of fs.readdirSync(seedUploadDir)) {
+    const dest = path.join(uploadDir, f);
+    if (!fs.existsSync(dest)) fs.copyFileSync(path.join(seedUploadDir, f), dest);
+  }
 }
 
 const storage = multer.diskStorage({

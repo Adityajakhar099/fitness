@@ -1,0 +1,6 @@
+.env
+dist/
+node_modules/
+server/data/*.db-*
+server/database.sqlite
+vite.config.js.timestamp-*.mjs

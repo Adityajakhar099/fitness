@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: coachutsav
+    runtime: node
+    plan: starter            # persistent disks require a paid plan
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/programs
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: VITE_WHATSAPP_NUMBER
+        value: "919509974900"
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
