@@ -236,8 +236,10 @@ export function registerProgramRoutes(app, db, requireAdminAuth, broadcastProgra
     }
   });
 
-  // POST /api/payments/verify - Server-side payment verification & WhatsApp trigger
-  app.post('/api/payments/verify', async (req, res) => {
+  // POST /api/payments/verify - Mark an order as paid & trigger WhatsApp notification.
+  // No payment gateway is integrated (orders are 'Test Mode'), so nothing here can prove a
+  // customer actually paid. Only a logged-in admin may confirm payment after receiving it.
+  app.post('/api/payments/verify', requireAdminAuth, async (req, res) => {
     try {
       const body = req.body || {};
       const orderId = body.orderId || body.order_id;
